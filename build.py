@@ -31,6 +31,8 @@ def build(destination: Path) -> None:
         if not (portal / name).is_file():
             raise ValueError(f"Missing customer portal asset: {name}")
     destination.mkdir(parents=True, exist_ok=True)
+    # The retired URL is served by a permanent server redirect.
+    (destination / "pdf-combiner.html").unlink(missing_ok=True)
     for name, content in pages.items():
         (destination / name).write_text(content, encoding="utf-8")
     for name, content in crawl_assets().items():

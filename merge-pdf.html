@@ -7,30 +7,31 @@
     <link rel="stylesheet" href="styles.css">
     <script src="tools/vendor/pdf-lib-1.17.1.min.js" defer></script>
     <script src="tools/pdf-combiner.js" defer></script>
+    <link rel="stylesheet" href="tools/nx-apps.css">
 </head>
 <body>
-    <a class="skip-link" href="#combiner">Skip to PDF Merge</a>
+    <a class="skip-link" href="#combiner">Skip to Merge PDF</a>
     <!-- include:site-header -->
-    <main id="main" class="utility-main">
+    <main id="main" class="utility-main nx-app nx-merge">
         <div class="container tool-container">
-            <a class="home-services-link" href="tools.html">← Free tools</a>
+            <a class="home-services-link" href="tools.html">← Free apps</a>
             <div class="tool-intro">
                 <p class="eyebrow">Free · No sign-up · In your browser</p>
-                <h1>PDF Merge</h1>
-                <p>Drop your files in order. Give your PDF a name. Combine and download.</p>
+                <h1>Merge <span>PDF</span></h1>
+                <p>Combine PDFs and JPG or PNG images in order, then download one PDF.</p>
             </div>
-            <form id="combiner" class="tool-panel" aria-label="PDF Merge">
+            <form id="combiner" class="tool-panel" aria-label="Merge PDF">
                 <fieldset id="tool-controls">
                     <div class="tool-step">
-                        <label for="page-count"><span class="tool-step-number">1</span> How many pages are you combining?</label>
-                        <p id="count-help" class="tool-help">Choose 1–50 numbered boxes. Add one JPG or PDF to each box. A multi-page PDF adds all its pages.</p>
+                        <label for="page-count"><span class="tool-step-number">1</span> How many files do you want to merge?</label>
+                        <p id="count-help" class="tool-help">Choose 1–50 numbered boxes. Add one JPG, PNG, or PDF to each box. A multi-page PDF adds all its pages.</p>
                         <select id="page-count" required aria-describedby="count-help">
                             <option value="">Choose a number</option>
                         </select>
                     </div>
                     <div id="upload-step" class="tool-step" hidden>
                         <h2><span class="tool-step-number">2</span> Add your files in order</h2>
-                        <p class="tool-help">Drag and drop, or tap a box to choose a file. JPG / JPEG and PDF only. Up to 20 MB per file, 100 MB total, and 200 output pages.</p>
+                        <p class="tool-help">Drag and drop, or tap a box to choose a file. JPG / JPEG, PNG, and PDF files. Up to 20 MB per file, 100 MB total, and 200 output pages.</p>
                         <div id="page-slots" class="page-slots"></div>
                         <p id="file-summary" class="tool-help" role="status" aria-live="polite"></p>
                     </div>
@@ -43,7 +44,7 @@
                         <strong>Please do not use sensitive or confidential information.</strong>
                         <p>Your documents are processed in this browser. They are not uploaded to our servers, and Nexusflow does not keep copies. Keep your original files and check the downloaded PDF. You use this tool at your own risk; Nexusflow accepts no liability for documents lost or damaged during processing, download, or network transmission.</p>
                     </aside>
-                    <div class="tool-actions"><button id="combine" class="btn btn-primary" type="submit" disabled>Combine PDF</button><button id="clear-files" class="btn btn-secondary" type="button">Start over</button></div>
+                    <div class="tool-actions"><button id="combine" class="btn btn-primary" type="submit" disabled>Merge PDF</button><button id="clear-files" class="btn btn-secondary" type="button">Start over</button></div>
                 </fieldset>
                 <p id="tool-status" class="tool-status" role="status" aria-live="polite" aria-atomic="true"></p>
                 <div id="download-result" class="tool-result" hidden>

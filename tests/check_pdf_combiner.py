@@ -23,6 +23,10 @@ def check(url):
             large.truncate(20 * 1024 * 1024 + 1)
         jpg = BytesIO()
         Image.new('RGB', (120, 80), 'red').save(jpg, format='JPEG')
+        png = BytesIO()
+        transparent = Image.new('RGBA', (80, 120), (0, 0, 0, 0))
+        transparent.putpixel((40, 60), (0, 255, 0, 255))
+        transparent.save(png, format='PNG')
         browser = playwright.chromium.launch(headless=True, ignore_default_args=['--hide-scrollbars'])
         page = browser.new_page(accept_downloads=True, ignore_https_errors=True)
         errors, requests = [], []
@@ -30,11 +34,13 @@ def check(url):
         page.on('request', lambda request: requests.append((request.method, request.url)))
         for width in (1440, 375, 320, 430):
             page.set_viewport_size({'width': width, 'height': 900})
-            page.goto(url.rstrip('/') + '/pdf-combiner.html', wait_until='networkidle')
+            page.goto(url.rstrip('/') + '/merge-pdf.html', wait_until='networkidle')
+            expect(page.locator('h1')).to_have_text('Merge PDF')
+            expect(page.locator('.tool-intro')).to_contain_text('Combine PDFs and JPG or PNG images in order')
             assert page.locator('.page-slot').count() == 0
             assert page.locator('.site-nav [aria-current]').count() == 0
-            page.locator('#page-count').select_option('2')
-            assert page.locator('.page-slot').count() == 2
+            page.locator('#page-count').select_option('3')
+            assert page.locator('.page-slot').count() == 3
             assert page.locator('#combine').is_disabled()
             page.locator('#pdf-name').fill('My combined file.pdf')
             requests.clear()
@@ -46,7 +52,9 @@ def check(url):
                 data.items.add(new File([new Uint8Array(bytes)], 'photo.jpg', {type:'image/jpeg'}));
                 element.dispatchEvent(new DragEvent('drop', {bubbles:true, cancelable:true, dataTransfer:data}));
             }''', list(jpg.getvalue()))
-            expect(page.locator('#file-summary')).to_contain_text('2 of 2 files ready · 3 output pages')
+            assert '.png' in page.locator('.page-file-input').nth(2).get_attribute('accept')
+            page.locator('.page-file-input').nth(2).set_input_files({'name': 'image.PNG', 'mimeType': 'image/png', 'buffer': png.getvalue()})
+            expect(page.locator('#file-summary')).to_contain_text('3 of 3 files ready · 4 output pages')
             expect(page.locator('#combine')).to_be_enabled()
             assert page.evaluate('document.documentElement.scrollWidth <= document.documentElement.clientWidth')
             page.locator('#combine').click()
@@ -57,17 +65,22 @@ def check(url):
             download = pending.value
             assert download.suggested_filename == 'My combined file.pdf'
             output = PdfReader(download.path())
-            assert len(output.pages) == 3
+            assert len(output.pages) == 4
             assert [float(p.mediabox.width) for p in output.pages[:2]] == [200, 400]
             assert len(output.pages[2].images) == 1
             assert output.pages[2].images[0].image.getpixel((0, 0))[0] > 200
+            assert len(output.pages[3].images) == 1
+            png_image = output.pages[3].images[0].image
+            assert png_image.size == (80, 120)
+            assert png_image.getpixel((0, 0)) == (0, 0, 0, 0)
+            assert png_image.getpixel((40, 60)) == (0, 255, 0, 255)
             assert not requests, f'Documents must stay local: {requests}'
             assert page.evaluate('document.documentElement.scrollWidth <= document.documentElement.clientWidth')
             page.locator('#pdf-name').fill('updated')
             expect(page.locator('#download-result')).to_be_hidden()
-            page.locator('#page-count').select_option('3')
-            assert page.locator('.page-slot').count() == 3
-            assert page.locator('.is-ready').count() == 2
+            page.locator('#page-count').select_option('4')
+            assert page.locator('.page-slot').count() == 4
+            assert page.locator('.is-ready').count() == 3
             assert page.locator('#combine').is_disabled()
             page.locator('#page-count').select_option('2')
             page.locator('.page-remove').nth(1).click()
@@ -76,11 +89,17 @@ def check(url):
             target = page.locator('.page-file-input').nth(1)
             target.set_input_files({'name': 'fake.pdf', 'mimeType': 'application/pdf', 'buffer': b'not a PDF'})
             expect(page.locator('.page-details').nth(1)).to_contain_text('Choose a valid')
+            target.set_input_files({'name': 'fake.png', 'mimeType': 'image/png', 'buffer': b'not a PNG'})
+            expect(page.locator('.page-details').nth(1)).to_contain_text('Choose a valid')
             target.set_input_files(root / 'locked.pdf')
             expect(page.locator('.page-details').nth(1)).to_contain_text('Password-protected')
             target.set_input_files(root / 'large.jpg')
             expect(page.locator('.page-details').nth(1)).to_contain_text('exceeds 20 MB')
-            target.set_input_files({'name':'photo.jpg', 'mimeType':'image/jpeg', 'buffer':jpg.getvalue()})
+            page.locator('.page-slot').nth(1).evaluate('''(element, bytes) => {
+                const data = new DataTransfer();
+                data.items.add(new File([new Uint8Array(bytes)], 'image.png', {type:'image/png'}));
+                element.dispatchEvent(new DragEvent('drop', {bubbles:true, cancelable:true, dataTransfer:data}));
+            }''', list(png.getvalue()))
             expect(page.locator('#combine')).to_be_enabled()
             page.locator('#combiner').screenshot(path=f'/tmp/nxflo-pdf-tool-{width}.png')
             for link in page.locator('.site-nav > a').all():

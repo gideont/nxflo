@@ -6,6 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <!-- include:site-seo -->
     <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="tools/nx-pages.css">
 </head>
 
 <body class="story-page">
@@ -13,47 +14,78 @@
 
     <!-- include:site-header -->
 
-    <main id="main" class="story-main services-main" tabindex="-1">
-        <section class="story-hero" aria-labelledby="services-title">
-            <div class="container story-hero-grid">
-                <div class="story-intro"><p class="eyebrow">Integration, data &amp; workflow delivery</p><h1 id="services-title">Better data flow.<span>Less manual work.</span></h1><p class="story-lead">Connect your business systems, build dependable data pipelines, and turn the results into reporting and useful tools. Start with the bottleneck that matters most.</p><div class="story-actions"><a class="btn btn-primary" href="contact.html">Discuss your project <span aria-hidden="true">→</span></a><a class="story-text-link" href="#service-list">Explore services <span aria-hidden="true">↓</span></a></div></div>
-                <figure class="story-illustration">
-                    <img src="images/engineering-workbench.webp" srcset="images/engineering-workbench-768.webp 768w, images/engineering-workbench.webp 1536w" sizes="(max-width: 800px) calc(100vw - 40px), 50vw" width="1536" height="1024" fetchpriority="high" alt="Engineers reviewing test measurements beside electronics and an oscilloscope at an R&D workbench.">
-                    <figcaption>From a bottleneck to a better workflow.</figcaption>
+    <main id="main" class="story-main services-main nx-page nx-services" tabindex="-1">
+        <section class="nx-hero" aria-labelledby="services-title">
+            <div class="container nx-split">
+                <div>
+                    <p class="nx-kicker">Data engineering &amp; AI applications</p>
+                    <h1 id="services-title">Better data flow. <span class="nx-ink">Less manual work.</span></h1>
+                    <p class="nx-lead">We build AI applications, data pipelines and dashboards that help businesses automate repetitive work and make better decisions.</p>
+                    <div class="nx-actions">
+                        <a class="btn btn-primary" href="contact.html">Discuss your project <span aria-hidden="true">→</span></a>
+                    </div>
+                </div>
+                <figure class="nx-photo">
+                    <img src="images/engineering-workbench.webp" srcset="images/engineering-workbench-768.webp 768w, images/engineering-workbench.webp 1536w" sizes="(max-width: 820px) calc(100vw - 40px), (min-width: 1330px) 590px, 45vw" width="1536" height="1024" fetchpriority="high" alt="Engineers reviewing test measurements beside electronics and an oscilloscope at an R&D workbench.">
+                    <figcaption class="sr-only">From a bottleneck to a better workflow.</figcaption>
                 </figure>
             </div>
         </section>
-
-        <section id="service-list" class="story-section" aria-labelledby="service-list-title">
-            <div class="container"><div class="story-section-heading"><p class="eyebrow">What we help you build</p><h2 id="service-list-title">Connected systems. Useful outcomes.</h2><p>Choose a focused task or bring the pieces together in a broader data and workflow project.</p></div><div class="story-services-grid">
-<article class="story-card story-service-card"><span class="story-icon card-teal" aria-hidden="true"><svg viewBox="0 0 32 32"><use href="images/ui-icons.svg#factory"></use></svg></span><div class="story-service-copy"><h3>BMS data integration</h3><p>Connect HVAC, energy, and sensor data to pipelines and reporting.</p><a class="story-text-link" href="bms-data-integration.html">Explore BMS data integration <span aria-hidden="true">→</span></a></div></article>
-<article class="story-card story-service-card"><span class="story-icon card-pink" aria-hidden="true"><svg viewBox="0 0 32 32"><use href="images/ui-icons.svg#team"></use></svg></span><div class="story-service-copy"><h3>Vancouver IT support</h3><p>Add focused delivery capacity for a task that does not need a full-time hire.</p><a class="story-text-link" href="vancouver-it-support.html">Explore Vancouver IT support <span aria-hidden="true">→</span></a></div></article>
-<article class="story-card story-service-card"><span class="story-icon card-orange" aria-hidden="true"><svg viewBox="0 0 32 32"><use href="images/ui-icons.svg#plug"></use></svg></span><div class="story-service-copy"><h3>Microsoft Entra ID integration</h3><p>Bring company sign-in and scoped API access to business applications.</p><a class="story-text-link" href="entra-id-integration.html">Explore Microsoft Entra ID integration <span aria-hidden="true">→</span></a></div></article>
-<article class="story-card story-service-card"><span class="story-icon card-purple" aria-hidden="true"><svg viewBox="0 0 32 32"><use href="images/ui-icons.svg#layers"></use></svg></span><div class="story-service-copy"><h3>Databricks consulting</h3><p>Scale growing workloads with Apache Spark, data lakes, and scheduled jobs.</p><a class="story-text-link" href="databricks-consulting.html">Explore Databricks consulting <span aria-hidden="true">→</span></a></div></article>
-<article class="story-card story-service-card"><span class="story-icon card-pink" aria-hidden="true"><svg viewBox="0 0 32 32"><use href="images/ui-icons.svg#database"></use></svg></span><div class="story-service-copy"><h3>ETL &amp; data pipelines</h3><p>Extract, transform, and load database, API, and file data into the right system.</p><a class="story-text-link" href="etl-data-pipelines.html">Explore ETL &amp; data pipelines <span aria-hidden="true">→</span></a></div></article>
-<article class="story-card story-service-card"><span class="story-icon card-blue" aria-hidden="true"><svg viewBox="0 0 32 32"><use href="images/ui-icons.svg#chart"></use></svg></span><div class="story-service-copy"><h3>Power BI consulting</h3><p>Build clear dashboards on dependable models and refresh workflows.</p><a class="story-text-link" href="power-bi-consulting.html">Explore Power BI consulting <span aria-hidden="true">→</span></a></div></article></div></div>
+        <section id="service-list" class="container nx-space" aria-labelledby="service-list-title">
+            <p class="nx-kicker">Services</p>
+            <h2 id="service-list-title">What we help you build</h2>
+            <div class="nx-catalog">
+                <article class="nx-service">
+                    <img src="images/homepage/etl-pipelines.svg" alt="" width="84" height="73" loading="lazy">
+                    <h3>ETL &amp; data pipelines</h3>
+                    <p>Move and transform data from databases, APIs, and files.</p>
+                </article>
+                <article class="nx-service">
+                    <img src="images/homepage/data-lake.svg" alt="" width="84" height="73" loading="lazy">
+                    <h3>Databricks consulting</h3>
+                    <p>Scale data workloads with Databricks and Apache Spark.</p>
+                </article>
+                <article class="nx-service">
+                    <img src="images/nx-pages/dashboard.svg" alt="" width="84" height="73" loading="lazy">
+                    <h3>Power BI consulting</h3>
+                    <p>Build dashboards with reliable data and refreshes.</p>
+                </article>
+                <article class="nx-service">
+                    <img src="images/nx-pages/building.svg" alt="" width="84" height="73" loading="lazy">
+                    <h3>BMS data integration</h3>
+                    <p>Connect HVAC, energy, and sensor data to your reports.</p>
+                </article>
+                <article class="nx-service">
+                    <img src="images/nx-pages/identity.svg" alt="" width="84" height="73" loading="lazy">
+                    <h3>Microsoft Entra ID integration</h3>
+                    <p>Add company sign-in and secure API access to your apps.</p>
+                </article>
+                <article class="nx-service">
+                    <img src="images/nx-pages/support.svg" alt="" width="84" height="73" loading="lazy">
+                    <h3>Vancouver IT support</h3>
+                    <p>Get local IT help for a specific task or project.</p>
+                </article>
+            </div>
         </section>
-
-        <section class="story-section" aria-labelledby="starting-points-title">
-            <div class="container story-starting-points"><div class="story-section-heading"><p class="eyebrow">Sound familiar?</p><h2 id="starting-points-title">Start with the problem in front of you.</h2><p>One painful report, one awkward integration, or one manual handoff is a useful starting point.</p></div><div class="story-examples-grid"><article class="story-example"><span class="story-icon card-purple" aria-hidden="true"><svg viewBox="0 0 32 32"><use href="images/ui-icons.svg#report"></use></svg></span><div><h3>Weekly spreadsheet cleanup</h3><p>Automate recurring exports, cleanup, and report preparation.</p></div></article>
-<article class="story-example"><span class="story-icon card-orange" aria-hidden="true"><svg viewBox="0 0 32 32"><use href="images/ui-icons.svg#plug"></use></svg></span><div><h3>Apps that do not talk to each other</h3><p>Build dependable integrations between disconnected systems.</p></div></article>
-<article class="story-example"><span class="story-icon card-blue" aria-hidden="true"><svg viewBox="0 0 32 32"><use href="images/ui-icons.svg#chart"></use></svg></span><div><h3>Dashboards that are out of date</h3><p>Improve the data quality and refresh pipelines behind the report.</p></div></article>
-<article class="story-example"><span class="story-icon card-purple" aria-hidden="true"><svg viewBox="0 0 32 32"><use href="images/ui-icons.svg#layers"></use></svg></span><div><h3>Data jobs that cannot keep up</h3><p>Refactor fragile processes and choose suitable tools for larger workloads.</p></div></article>
-<article class="story-example"><span class="story-icon card-teal" aria-hidden="true"><svg viewBox="0 0 32 32"><use href="images/ui-icons.svg#factory"></use></svg></span><div><h3>Device data you cannot use</h3><p>Connect industrial equipment through supported protocols and interfaces, then make the data useful for monitoring and reporting.</p></div></article>
-<article class="story-example"><span class="story-icon card-pink" aria-hidden="true"><svg viewBox="0 0 32 32"><use href="images/ui-icons.svg#team"></use></svg></span><div><h3>Information copied by hand</h3><p>Bridge workflow gaps with automation and focused internal tools.</p></div></article></div><a class="story-text-link" href="what-can-we-help-you-with.html">Explore practical tasks and outsourcing examples <span aria-hidden="true">→</span></a></div>
+        <section class="nx-tint nx-space" aria-labelledby="delivery-title">
+            <div class="container">
+                <h2 id="delivery-title">How we work</h2>
+                <ol class="nx-process" role="list">
+                    <li><span class="nx-num" aria-hidden="true">01</span><h3>Understand</h3><p>We learn where your team loses time.</p></li>
+                    <li><span class="nx-num" aria-hidden="true">02</span><h3>Design</h3><p>We agree on the scope and how to measure success.</p></li>
+                    <li><span class="nx-num" aria-hidden="true">03</span><h3>Build</h3><p>We build and test with your team.</p></li>
+                    <li><span class="nx-num" aria-hidden="true">04</span><h3>Deliver</h3><p>We hand over the solution and show you how to use it.</p></li>
+                    <li><span class="nx-num" aria-hidden="true">05</span><h3>Monitor</h3><p>We can monitor it for you or give you the tools to monitor it yourself.</p></li>
+                </ol>
+            </div>
         </section>
-
-        <section class="story-section" aria-labelledby="delivery-title">
-            <div class="container"><div class="story-section-heading"><p class="eyebrow">How we work</p><h2 id="delivery-title">A clear path from problem to delivery.</h2></div><ol class="story-process"><li><span class="story-step-number" aria-hidden="true">01</span><h3>Talk about the problem</h3><p>Start with a free initial conversation about what is slowing your team down.</p></li>
-<li><span class="story-step-number" aria-hidden="true">02</span><h3>Diagnose the bottleneck</h3><p>Understand the systems, data, and workflow behind the issue.</p></li>
-<li><span class="story-step-number" aria-hidden="true">03</span><h3>Agree on a clear scope</h3><p>Set a focused recommendation or project before paid implementation begins.</p></li>
-<li><span class="story-step-number" aria-hidden="true">04</span><h3>Build and refine</h3><p>Deliver in phases, starting with one fix and extending where it helps.</p></li></ol><div class="story-tools"><p><strong>Built for your environment.</strong> We choose tools to fit your systems and the job.</p><ul aria-label="Examples of platforms and technologies"><li>Databricks</li><li>Apache Spark</li><li>Power BI</li><li>ETL / ELT</li><li>APIs</li><li>Modbus</li><li>OPC UA</li><li>MQTT</li><li>Kafka</li><li>SNMP</li><li>BMS data</li><li>Microsoft Entra ID</li></ul></div></div>
-        </section>
-
-        <section class="story-section story-last" aria-labelledby="conversation-title">
-            <div class="container story-cta">
-                <span class="story-icon card-pink" aria-hidden="true"><svg viewBox="0 0 32 32"><use href="images/ui-icons.svg#team"></use></svg></span>
-                <div><p class="eyebrow">Free initial consultation</p><h2 id="conversation-title">Small projects welcome.</h2><p>You do not need a large programme to reach out. Tell us about the task, and we’ll work out a useful next step.</p></div>
+        <section class="nx-closing" aria-labelledby="conversation-title">
+            <div class="container">
+                <div>
+                    <p class="nx-kicker">Free initial consultation</p>
+                    <h2 id="conversation-title">Small projects welcome.</h2>
+                    <p>Tell us about the task, and we’ll work out a useful next step.</p>
+                </div>
                 <a class="btn btn-primary" href="contact.html">Discuss your project <span aria-hidden="true">→</span></a>
             </div>
         </section>

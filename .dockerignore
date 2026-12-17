@@ -17,3 +17,6 @@ tests
 .env.*
 
 **/node_modules
+
+# Local design references.
+downloads/

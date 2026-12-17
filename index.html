@@ -14,143 +14,194 @@
     <!-- include:site-header -->
 
     <main id="main" class="home-main" tabindex="-1">
-        <section class="home-hero" aria-labelledby="home-title">
-            <div class="container home-hero-grid">
-                <div class="home-intro">
-                    <p class="eyebrow">DATA ENGINEERING • REAL-TIME ANALYTICS • FINANCIAL INTELLIGENCE</p>
-                    <h1 id="home-title">Turn complex data into measurable business results.</h1>
-                    <p class="home-lead">
-                        Nexusflow specializes in high-volume IoT, web, and mobile data analytics, alongside complex financial reporting and business intelligence. We build scalable data pipelines, real-time monitoring, and financial analytics solutions that turn raw data into actionable insights. From processing millions of events to analyzing accounts receivable in Odoo, our solutions have helped businesses identify overdue payments, automate alerts, and recover millions of dollars in outstanding revenue.
-                    </p>
-                    <aside class="home-impact" aria-labelledby="home-impact-title">
-                        <h2 id="home-impact-title">Real Business Impact: Millions in Outstanding Receivables Recovered</h2>
-                        <p>Through financial analytics, aging reports, and automated alerts for invoices overdue by 60+ days, we've helped clients identify collection opportunities and recover millions in outstanding payments.</p>
-                    </aside>
-                    <div class="home-actions">
-                        <a class="btn btn-primary" href="contact.html">Discuss your project <span aria-hidden="true">→</span></a>
-                        <a class="home-services-link" href="services.html">Explore our services <span aria-hidden="true">→</span></a>
+        <section class="homepage-hero" aria-labelledby="home-title">
+            <div class="container homepage-hero-grid">
+                <div class="homepage-hero-copy">
+                    <p class="homepage-brandline"><span class="homepage-eyebrow">NXFLO.COM</span><span>No W. No Waste.</span></p>
+                    <h1 id="home-title">Custom AI apps <span class="homepage-gradient">built on your data.</span></h1>
+                    <p class="homepage-lead">Your team shouldn’t have to check every record by hand. We build apps that flag invoice mismatches, monitor equipment and summarize what changed.</p>
+                    <div class="homepage-actions">
+                        <a class="homepage-button" href="contact.html">Discuss a custom app <span aria-hidden="true">→</span></a>
+                        <a class="homepage-link homepage-jump" href="#featured-apps"><span class="homepage-wide-label">Explore free apps</span><span class="homepage-short-label">Free apps</span><span aria-hidden="true">↓</span></a>
                     </div>
                 </div>
-                <figure class="home-illustration">
-                    <img src="images/engineering-collaboration.webp" srcset="images/engineering-collaboration-768.webp 768w, images/engineering-collaboration.webp 1536w" sizes="(max-width: 800px) calc(100vw - 40px), 50vw" width="1536" height="1024" fetchpriority="high"
-                        alt="Professionals reviewing data analysis together at a workspace overlooking Vancouver.">
-                    <figcaption class="home-image-note">From data to possibility
-
-                    </figcaption>
+                <figure class="homepage-hero-art">
+                    <img class="homepage-trails" src="images/homepage/flow-trails.svg" alt="" width="840" height="560">
+                    <img class="homepage-rays" src="images/homepage/accent-rays.svg" alt="" width="78" height="72">
+                    <img class="homepage-hero-photo" src="images/engineering-collaboration.webp"
+                        srcset="images/engineering-collaboration-768.webp 768w, images/engineering-collaboration.webp 1536w"
+                        sizes="(max-width: 800px) 80vw, (max-width: 1320px) 45vw, 594px" width="1536" height="1024"
+                        fetchpriority="high" alt="Professionals reviewing data analysis together at a workspace overlooking Vancouver.">
                 </figure>
             </div>
         </section>
 
-        <section id="examples" class="home-capabilities" aria-labelledby="home-examples-title">
-            <div class="container">
-                <div class="capabilities-intro">
-                    <div>
-                        <p class="eyebrow">Challenges we help solve</p>
-                        <h2 id="home-examples-title">Complex systems.<br>Connected thinking.</h2>
-                    </div>
-                    <p class="capabilities-intro-copy">From the architecture behind your data to the applications your team uses every day, we bring engineering depth to the connections that matter.</p>
+        <section class="homepage-flow" aria-label="How data flows into AI apps">
+            <ol class="container homepage-flow-list" role="list">
+                <li>
+                    <img src="images/homepage/data-sources.svg" width="120" height="104" alt="">
+                    <div><strong><span class="homepage-wide-label">High-volume data</span><span class="homepage-short-label">Data</span></strong><p>Orders, files and sensors</p></div>
+                </li>
+                <li>
+                    <img src="images/homepage/etl-pipelines.svg" width="120" height="104" alt="">
+                    <div><strong>ETL<span class="homepage-wide-label"> pipelines</span></strong><p>Clean and validate</p></div>
+                </li>
+                <li>
+                    <img src="images/homepage/data-lake.svg" width="120" height="104" alt="">
+                    <div><strong>Data lake</strong><p>Store and organize</p></div>
+                </li>
+                <li>
+                    <img src="images/homepage/ai-apps.svg" width="120" height="104" alt="">
+                    <div><strong>AI apps</strong><p>Flag what changed</p></div>
+                </li>
+            </ol>
+        </section>
+
+        <section class="homepage-example" aria-labelledby="energy-title">
+            <div class="container homepage-example-grid">
+                <div class="homepage-example-copy">
+                    <p class="homepage-eyebrow"><img src="images/homepage/energy-bolt.svg" width="56" height="60" alt=""> Example application</p>
+                    <h2 id="energy-title">Spot unusual energy use before the next bill.</h2>
+                    <p>An ETL pipeline brings meter readings into a data lake. The app compares each building’s overnight electricity use with its average over the previous 28 nights.</p>
+                    <p>AI summarizes unusual readings and related maintenance notes for the facilities team to review.</p>
                 </div>
-
-                <article class="capability capability-with-image" aria-labelledby="capability-data">
-                    <div class="capability-content">
-                        <p class="capability-index"><span>01</span> Build the foundation</p>
-                        <h3 id="capability-data">Data Engineering<br>&amp; Architecture</h3>
-                        <p class="capability-lead">Dependable data flows. Architecture that grows with your business.</p>
-                        <div class="capability-description">
-                            <p>We customize <strong>ETL — Extract, Transform, Load</strong> workflows to pull data from databases, transform it into the format you need, and load it into target systems. The same workflows support scheduled transfers and periodic backups.</p>
-                            <p>When pandas or legacy data jobs outgrow a single machine’s memory, technologies such as <strong>Apache Spark and Databricks</strong> can distribute data and processing across multiple machines for more scalable, reliable transformations. We design data lakes, lakehouse workflows, and structured ETL or ELT pipelines for growing volumes, storage needs, and more demanding analysis.</p>
-                        </div>
-                        <div class="capability-links" aria-label="Data engineering services">
-                            <a href="etl-data-pipelines.html">ETL &amp; data pipelines <span aria-hidden="true">↗</span></a>
-                            <a href="databricks-consulting.html">Databricks &amp; Spark consulting <span aria-hidden="true">↗</span></a>
-                        </div>
+                <div class="homepage-energy-panel">
+                    <div class="homepage-panel-heading">
+                        <h3 id="meter-title">Overnight electricity use</h3>
+                        <span class="homepage-sample">Sample data</span>
                     </div>
-                    <figure class="capability-image">
-                        <img src="images/about-team-collaboration.webp" srcset="images/about-team-collaboration-768.webp 768w, images/about-team-collaboration.webp 1536w" sizes="(max-width: 800px) calc(100vw - 40px), 45vw" width="1536" height="1024" loading="lazy" decoding="async" alt="Engineering professionals reviewing system architecture plans together.">
-                        <figcaption><span>Architecture &amp; delivery</span><span aria-hidden="true">01 / 04</span></figcaption>
-                    </figure>
-                </article>
-
-                <article class="capability capability-with-image capability-reverse" aria-labelledby="capability-integration">
-                    <div class="capability-content">
-                        <p class="capability-index"><span>02</span> Connect the environment</p>
-                        <h3 id="capability-integration">Systems &amp;<br>Industrial Integration</h3>
-                        <p class="capability-lead">Connect business software to the systems and equipment behind it.</p>
-                        <div class="capability-description">
-                            <p>We connect business applications, APIs, files, and scripts, validating the data moving between them to create dependable flows and replace repeated manual handoffs.</p>
-                            <p>For industrial and IoT data, we connect equipment using <strong>Modbus, OPC UA, MQTT, and SNMP</strong>. Kafka streams and APIs bring device data into pipelines, monitoring, and reporting so it can be collected and put to use.</p>
-                        </div>
-                        <div class="capability-links" aria-label="Systems integration services">
-                            <a href="bms-data-integration.html">BMS data integration <span aria-hidden="true">↗</span></a>
-                            <a href="entra-id-integration.html">Microsoft Entra ID integration <span aria-hidden="true">↗</span></a>
-                        </div>
+                    <p id="meter-period" class="homepage-meter-period"><span class="homepage-wide-label">Overnight kWh compared with the previous 28 nights</span><span class="homepage-short-label">kWh per building&nbsp; / &nbsp;28-night comparison</span></p>
+                    <table class="homepage-meter-table" aria-labelledby="meter-title" aria-describedby="meter-period">
+                        <thead>
+                            <tr>
+                                <th scope="col">Building</th>
+                                <th scope="col" class="homepage-meter-bar">
+                                    <span class="sr-only">Meter bars on a 0 to 1,600 kWh scale. The tick marks the 28-night average and the fill shows last night’s use.</span>
+                                    <span class="homepage-meter-scale" aria-hidden="true">0 <span></span> 1,600 kWh</span>
+                                </th>
+                                <th scope="col">Average</th>
+                                <th scope="col">Last night</th>
+                                <th scope="col">Change</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr class="homepage-meter-alert">
+                                <th scope="row">West</th>
+                                <td class="homepage-meter-bar"><img src="images/homepage/meter-west.svg" width="176" height="23" alt=""></td>
+                                <td>1,200</td>
+                                <td>1,584</td>
+                                <td><strong>+32%</strong></td>
+                            </tr>
+                            <tr>
+                                <th scope="row">North</th>
+                                <td class="homepage-meter-bar"><img src="images/homepage/meter-north.svg" width="176" height="23" alt=""></td>
+                                <td>980</td>
+                                <td>980</td>
+                                <td>0%</td>
+                            </tr>
+                            <tr>
+                                <th scope="row">East</th>
+                                <td class="homepage-meter-bar"><img src="images/homepage/meter-east.svg" width="176" height="23" alt=""></td>
+                                <td>800</td>
+                                <td>784</td>
+                                <td>−2%</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    <div class="homepage-ai-summary">
+                        <h4><img src="images/homepage/ai-spark.svg" width="48" height="48" alt=""> AI summary</h4>
+                        <p>West used 384 kWh more than usual. The log shows a cooling test from 1 to 3 a.m. Check the meter readings for that period.</p>
                     </div>
-                    <figure class="capability-image">
-                        <img src="images/engineering-workbench.webp" srcset="images/engineering-workbench-768.webp 768w, images/engineering-workbench.webp 1536w" sizes="(max-width: 800px) calc(100vw - 40px), 45vw" width="1536" height="1024" loading="lazy" decoding="async" alt="Engineers examining electronic equipment and measurement data at an R&amp;D workbench.">
-                        <figcaption><span>Software meets the physical world</span><span aria-hidden="true">02 / 04</span></figcaption>
-                    </figure>
-                </article>
-
-                <article class="capability capability-text" aria-labelledby="capability-analytics">
-                    <div class="capability-heading">
-                        <p class="capability-index"><span>03</span> Make the data useful</p>
-                        <h3 id="capability-analytics">Analytics<br>&amp; Intelligence</h3>
-                    </div>
-                    <div class="capability-content">
-                        <p class="capability-lead">A clearer view of your operations. Earlier signals for better decisions.</p>
-                        <div class="capability-description">
-                            <p>For dashboards that are out of date, inconsistent, or hard to trust, we fix the underlying data quality and refresh pipelines. We then improve <strong>Power BI</strong> or other dashboards so teams can use the results with confidence.</p>
-                            <p>We prepare continuously arriving data for analytics and AI workflows, bringing trends, anomaly detection, and near-real-time visibility into focus to support earlier action.</p>
-                        </div>
-                        <div class="capability-links" aria-label="Analytics services">
-                            <a href="power-bi-consulting.html">Power BI consulting <span aria-hidden="true">↗</span></a>
-                        </div>
-                    </div>
-                </article>
-
-                <article class="capability capability-text" aria-labelledby="capability-automation">
-                    <div class="capability-heading">
-                        <p class="capability-index"><span>04</span> Put it into motion</p>
-                        <h3 id="capability-automation">Automation<br>&amp; Applications</h3>
-                    </div>
-                    <div class="capability-content">
-                        <p class="capability-lead">Less manual effort. More time for the work that matters.</p>
-                        <div class="capability-description">
-                            <p>Replace weekly CSV exports and spreadsheet cleanup with automated data collection, cleanup, and report refreshes, reducing the manual effort behind recurring reporting.</p>
-                            <p>Where teams copy information by hand to bridge gaps between systems, we build focused automations, internal tools, and workflow integrations that move information where people need it.</p>
-                        </div>
-                    </div>
-                </article>
+                </div>
+                <a class="homepage-link homepage-energy-link" href="bms-data-integration.html">How we connect building systems <span aria-hidden="true">→</span></a>
             </div>
         </section>
 
-        <section class="small-tasks" aria-labelledby="small-tasks-title">
+        <section class="homepage-apps" id="featured-apps" aria-labelledby="featured-apps-title">
             <div class="container">
-                <div class="small-tasks-intro">
-                    <div><p class="eyebrow">No project too small to discuss</p><h2 id="small-tasks-title">Need a hand<br>with something?</h2></div>
-                    <div class="small-tasks-copy"><p>You don't always need a big IT project. Sometimes you just need an experienced engineer to get something working.</p><p>Here are a few things we can take off your hands.</p></div>
+                <div class="homepage-section-heading">
+                    <p class="homepage-eyebrow">Featured apps</p>
+                    <h2 id="featured-apps-title">Small tools. <span class="homepage-apps-title-end">More productive <span>days.<img src="images/homepage/accent-stroke.svg" width="320" height="26" alt=""></span></span></h2>
+                    <a class="homepage-link" href="tools.html">View all apps <span aria-hidden="true">→</span></a>
                 </div>
-                <ul class="small-task-list" aria-label="Examples of small technical tasks">
-                    <li><span class="small-task-icon" aria-hidden="true"><svg viewBox="0 0 32 32"><use href="images/ui-icons.svg#report"></use></svg></span><div><h3>Tired of preparing the same Excel report every week?</h3><p>We can automate it.</p></div></li>
-                    <li><span class="small-task-icon" aria-hidden="true"><svg viewBox="0 0 32 32"><use href="images/ui-icons.svg#plug"></use></svg></span><div><h3>Need to transfer data between two systems?</h3><p>We&#x27;ll build the integration.</p></div></li>
-                    <li><span class="small-task-icon" aria-hidden="true"><svg viewBox="0 0 32 32"><use href="images/ui-icons.svg#chart"></use></svg></span><div><h3>Your Power BI dashboard isn&#x27;t updating?</h3><p>Let us investigate and fix it.</p></div></li>
-                    <li><span class="small-task-icon" aria-hidden="true"><svg viewBox="0 0 32 32"><use href="images/ui-icons.svg#database"></use></svg></span><div><h3>Need data extracted from an API or database?</h3><p>We can write the scripts and pipelines.</p></div></li>
-                    <li><span class="small-task-icon" aria-hidden="true"><svg viewBox="0 0 32 32"><use href="images/ui-icons.svg#gear"></use></svg></span><div><h3>Have a repetitive manual process?</h3><p>Let&#x27;s see if we can automate it.</p></div></li>
-                    <li><span class="small-task-icon" aria-hidden="true"><svg viewBox="0 0 32 32"><use href="images/ui-icons.svg#factory"></use></svg></span><div><h3>Need help connecting industrial equipment?</h3><p>We work with BMS, MQTT, OPC UA and other protocols.</p></div></li>
-                </ul>
-                <div class="small-tasks-next">
-                    <div><h3>Have something else in mind?</h3><p>Tell us what you're trying to achieve. We'll help you figure out the next step.</p></div>
-                    <div class="small-task-actions"><a class="btn btn-secondary" href="what-can-we-help-you-with.html">Explore More Examples <span aria-hidden="true">→</span></a><a class="btn btn-primary" href="contact.html">Discuss a Task <span aria-hidden="true">→</span></a></div>
+                <div class="homepage-card-grid">
+                    <article class="homepage-app-card">
+                        <div>
+                            <p class="homepage-app-meta">Free app&nbsp; · &nbsp;Data</p>
+                            <h3 id="featured-csv-title">CSV Viewer</h3>
+                            <p>Open CSV and Excel files, sort columns and check your data without uploading it.</p>
+                        </div>
+                        <img src="images/homepage/csv-viewer.svg" width="250" height="212" alt="" loading="lazy">
+                        <a class="homepage-link" href="csv-viewer.html">Open CSV Viewer <span aria-hidden="true">→</span></a>
+                    </article>
+                    <article class="homepage-app-card homepage-app-pdf">
+                        <div>
+                            <p class="homepage-app-meta">Free app&nbsp; · &nbsp;Documents</p>
+                            <h3 id="featured-pdf-title">Merge PDF</h3>
+                            <p>Combine PDFs and images into one file. Choose the order and save it in your browser.</p>
+                        </div>
+                        <img src="images/homepage/merge-pdf.svg" width="250" height="212" alt="" loading="lazy">
+                        <a class="homepage-link" href="merge-pdf.html">Open Merge PDF <span aria-hidden="true">→</span></a>
+                    </article>
+                </div>
+                <div class="homepage-request">
+                    <p><strong>Comparing the same files every week?</strong> We can build an app that checks them for you.</p>
+                    <a class="homepage-link" href="contact.html">Request an app <span aria-hidden="true">→</span></a>
                 </div>
             </div>
         </section>
-        <section class="tool-home-section" aria-labelledby="home-tools-title">
+
+        <section class="homepage-build" id="examples" aria-labelledby="home-examples-title">
             <div class="container">
-                <article class="tool-panel tool-list-card">
-                    <div><p class="eyebrow">Free tools by Nexusflow</p><h2 id="home-tools-title">A little help with everyday documents.</h2><p>Combine JPGs and PDFs into one file, right in your browser. Free to use, easy to bookmark.</p></div>
-                    <a class="btn btn-secondary" href="tools.html">Explore free tools <span aria-hidden="true">→</span></a>
-                </article>
+                <div class="homepage-section-heading">
+                    <p class="homepage-eyebrow">How we build it</p>
+                    <h2 id="home-examples-title">AI starts with data.</h2>
+                    <a class="homepage-link" href="services.html"><span class="homepage-wide-label">Explore our services</span><span class="homepage-short-label">Our services</span><span aria-hidden="true">→</span></a>
+                </div>
+                <div class="homepage-card-grid">
+                    <article>
+                        <img class="homepage-workbench" src="images/engineering-workbench.webp"
+                            srcset="images/engineering-workbench-768.webp 768w, images/engineering-workbench.webp 1536w"
+                            sizes="(max-width: 800px) calc(100vw - 40px), (max-width: 1320px) 45vw, 606px"
+                            width="1536" height="1024" loading="lazy"
+                            alt="Engineers examining electronic equipment and measurement data at an R&amp;D workbench.">
+                        <h3 id="capability-integration">Connect your systems</h3>
+                        <p>We collect readings from equipment and bring them together with records from your business systems in a data lake.</p>
+                        <ul class="homepage-service-links" aria-label="Systems integration services" role="list">
+                            <li><a class="homepage-link" href="bms-data-integration.html">BMS integration <span aria-hidden="true">→</span></a></li>
+                            <li><a class="homepage-link" href="entra-id-integration.html">Microsoft Entra ID <span aria-hidden="true">→</span></a></li>
+                        </ul>
+                    </article>
+                    <article>
+                        <img class="homepage-team" src="images/about-team-collaboration.webp"
+                            srcset="images/about-team-collaboration-768.webp 768w, images/about-team-collaboration.webp 1536w"
+                            sizes="(max-width: 800px) calc(100vw - 40px), (max-width: 1320px) 45vw, 606px"
+                            width="1536" height="1024" loading="lazy"
+                            alt="Engineering professionals reviewing system architecture plans together.">
+                        <h3 id="capability-data">Check the data at scale</h3>
+                        <p>We build ETL pipelines that validate incoming records before your dashboards or AI apps use them.</p>
+                        <ul class="homepage-service-links" aria-label="Data engineering services" role="list">
+                            <li><a class="homepage-link" href="etl-data-pipelines.html">ETL pipelines <span aria-hidden="true">→</span></a></li>
+                            <li><a class="homepage-link" href="databricks-consulting.html">Databricks &amp; Spark <span aria-hidden="true">→</span></a></li>
+                            <li><a class="homepage-link" href="power-bi-consulting.html">Power BI <span aria-hidden="true">→</span></a></li>
+                        </ul>
+                    </article>
+                </div>
+                <a class="homepage-link homepage-more-examples" href="what-can-we-help-you-with.html">Explore more examples <span aria-hidden="true">→</span></a>
             </div>
+        </section>
+
+        <section class="homepage-mission" aria-labelledby="mission-title">
+            <div class="container">
+                <div class="homepage-mission-copy">
+                    <p class="homepage-eyebrow">NXFLO.COM</p>
+                    <h2 id="mission-title"><span class="homepage-mission-first">No W.<img src="images/homepage/accent-rays.svg" width="78" height="72" alt="" loading="lazy"></span> <span class="homepage-gradient">No Waste.</span></h2>
+                    <p>We dropped the W from “flow” because it stands for waste. Running a job only when data changes can save electricity. Automating a Friday report can give someone an evening with the people they love.</p>
+                    <p class="homepage-mission-question">What would you like to automate?</p>
+                    <a class="homepage-button" href="contact.html">Discuss a custom app <span aria-hidden="true">→</span></a>
+                </div>
+            </div>
+            <img class="homepage-sunset" src="images/homepage/vancouver-sunset.svg" width="820" height="438" alt="" loading="lazy">
         </section>
     </main>
 

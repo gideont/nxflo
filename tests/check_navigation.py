@@ -57,9 +57,12 @@ def check(url: str, executable: str | None, viewports=None) -> None:
                     assert page.locator('.site-header').bounding_box()['y'] + page.locator('.site-header').bounding_box()['height'] < 0
                 page.evaluate("window.scrollTo({top:0,behavior:'instant'})")
                 if name == "contact.html":
-                    assert page.locator(".contact-method-link").evaluate_all(
-                        "links => links.every(e => e.getBoundingClientRect().bottom <= innerHeight)"
-                    ), "Main contact links require scrolling"
+                    channels = page.locator("#contact-content")
+                    assert channels.locator("a").count() == 3
+                    if width <= 820:
+                        assert channels.bounding_box()["y"] + channels.bounding_box()["height"] <= (
+                            page.locator("main .nx-photo").bounding_box()["y"]
+                        ), "Contact channels should precede the photo on narrow screens"
             print(f"{width}x{height}: navigation stays aligned; header, content and footer use unified document scrolling")
         page.set_viewport_size({"width": 1440, "height": 1200})
         page.goto(f"{url.rstrip('/')}/about.html", wait_until="networkidle")

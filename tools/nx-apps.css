@@ -1,0 +1,101 @@
+/* Nexusflow utilities. Keep the interactive work areas above the fold. */
+.nx-app {
+  --heading:#23182f; --text:#45394f; --text-muted:#62596f;
+  --accent:#6827d6; --accent-strong:#5019b3; --border:#e6dfee;
+  --surface-soft:#f4eeff; --radius-lg:22px;
+  background:linear-gradient(110deg,#f7f0ff,#fffbfa 42%,#fff3e6 74%,#ffded2) top / 100% 240px no-repeat,#faf8fd;
+  color:var(--text); padding:24px 0 72px;
+}
+.nx-app .tool-intro {max-width:none;padding:14px 0 24px;position:relative;isolation:isolate}
+.nx-app .tool-intro h1 {color:var(--heading);font-size:clamp(2.3rem,4.1vw,3.75rem);font-weight:700;line-height:1.1;letter-spacing:-.05em;margin:0 0 10px}
+.nx-app .tool-intro h1 span {color:var(--accent)}
+@supports (background-clip:text) or (-webkit-background-clip:text) {
+ .nx-app .tool-intro h1 span {background:linear-gradient(100deg,#6825d8,#ab20ab,#d61969);background-clip:text;-webkit-background-clip:text;color:transparent}
+}
+.nx-app .tool-intro > p:last-child {max-width:min(70%,65ch);font-size:1.05rem;color:var(--text);line-height:1.5}
+.nx-app .eyebrow {margin-bottom:10px;color:var(--accent);font-size:.75rem;font-weight:700}
+.nx-app .home-services-link {min-height:40px;color:var(--accent)}
+.nx-app .tool-intro::after {content:"";position:absolute;inset:0 2% 10px auto;width:19%;background:var(--art) center/contain no-repeat;pointer-events:none;z-index:-1}
+.nx-sheet {--art:url("../images/homepage/csv-viewer.svg")}
+.nx-merge {--art:url("../images/homepage/merge-pdf.svg")}
+.nx-app .btn {border-radius:99px;padding:.8rem 1.4rem;line-height:1.3;font-weight:650;text-align:center}
+.nx-app .btn-primary {background:var(--accent);color:#fff}
+.nx-app .btn-primary:hover:not(:disabled){background:var(--accent-strong)}
+.nx-app :focus-visible {outline:3px solid #7738d5;outline-offset:3px}
+.nx-app .tool-panel {border-radius:22px;box-shadow:0 8px 28px #38204707;border:1px solid var(--border)}
+.nx-catalogue {padding-top:0;background-size:100% 294px;background-color:#fff;--art:url("../images/homepage/flow-trails.svg")}
+.nx-catalogue .tool-container {max-width:1240px}
+.nx-catalogue .tool-intro {padding:50px 0 44px;overflow:hidden}
+.nx-catalogue .tool-intro::after {width:39%;inset:0 -2% 0 auto;background-position:right center;mask-image:linear-gradient(to right,transparent,#000 34%,#000 91%,transparent)}
+.nx-catalogue .tool-intro h1 {font-size:clamp(2.45rem,5vw,4.5rem)}
+.nx-catalogue .tool-intro .eyebrow {display:flex;align-items:center;gap:8px}
+.nx-catalogue .tool-intro .eyebrow::before {content:"";width:22px;height:22px;background:url("../images/homepage/ai-spark.svg") center/contain no-repeat}
+.nx-catalogue #tools {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;scroll-margin:24px}
+.nx-catalogue #tools > * {grid-column:1/-1;min-width:0}
+.nx-catalogue #tools .nx-tile {
+ grid-column:auto;display:flex;flex-direction:column;align-items:flex-start;justify-content:space-between;
+ gap:22px;padding:clamp(24px,2.6vw,38px);border:0;box-shadow:none;
+ background:var(--art) right 5% center / 35% auto no-repeat var(--tint);
+}
+.nx-catalogue .nx-tile > div {width:59%}
+.nx-catalogue .nx-tile h2,.nx-catalogue #nexusflow-notepad h2 {font-size:clamp(1.7rem,2.45vw,2.2rem);font-weight:700;letter-spacing:-.04em}
+.nx-catalogue .nx-tile p:not(.eyebrow) {line-height:1.55}
+.nx-catalogue .nx-sheet {--tint:#f3ecff}
+.nx-catalogue .nx-merge {--tint:#fff0e5}
+.nx-catalogue .nx-merge .eyebrow {color:#a83f18}
+.nx-catalogue #nexusflow-notepad {scroll-margin-top:24px;grid-column:1/-1;border-radius:22px;background:#faf8fd;border:1px solid #ebe4f1;padding:clamp(22px,3vw,40px);min-width:0}
+.nx-catalogue + .screenshot-dialog::backdrop {background:#64748b}
+.nx-merge #combiner {background:#fff;padding:clamp(1rem,2.4vw,1.75rem)}
+.nx-merge .tool-step-number {background:#f1e7ff;color:var(--accent);border-radius:50%}
+.nx-merge .tool-step select,.nx-merge .filename-field input {border:1px solid #cfc3de;border-radius:12px;background-color:#fff;color:var(--heading);min-height:46px}
+.nx-merge .page-slot {background:#fbf9ff;border-color:#cbafea;border-radius:16px}
+.nx-merge .page-slot:is(:hover,:focus-within,.is-dragging){background:#f2e9ff;border-color:var(--accent)}
+.nx-merge .page-slot.is-ready,.nx-merge .tool-result {background:#f0faf5;border-color:#86c7ab}
+.nx-merge .page-slot.has-error {background:#fff0f3;border-color:#bf3458}
+.nx-merge .tool-notice {margin-block:1.25rem 1rem;background:#fff6ee;color:#584436;border-color:#f2d9bf;border-radius:14px}
+.nx-merge .tool-notice strong {color:#773717}
+.nx-merge .tool-actions button:disabled {background:#e8e3ef;color:#635773;opacity:1;cursor:not-allowed}
+.nx-app .tool-help {line-height:1.55}
+/* Style the loaded workspace without changing its bundle or expanded layout. */
+.nx-app.nx-sheet #csv-viewer :is(button, select, input[type="search"]) {border-radius:10px}
+.nx-app.nx-sheet #csv-viewer .csv-workspace:not(.dark) .csv-main-actions > label {
+  background-color:var(--accent);color:#fff
+}
+.nx-app.nx-sheet #csv-viewer .csv-workspace:not(.dark) .csv-main-actions > label:hover {
+  background-color:var(--accent-strong)
+}
+.nx-app.nx-sheet #csv-viewer .csv-workspace:not(.dark) .csv-main-actions > label:focus-within {
+  outline:3px solid var(--accent);outline-offset:3px
+}
+.nx-app.nx-sheet #csv-viewer .csv-workspace:not(.dark, .is-expanded) #csv-data-panel {
+  border-radius:18px;
+}
+.nx-app.nx-sheet #csv-viewer .csv-workspace:not(.is-expanded) #csv-data-panel > .flex-1.text-center {
+  padding-block:clamp(1.75rem, 3.5vw, 2.5rem);
+}
+.nx-app.nx-sheet #csv-viewer .csv-workspace:not(.dark) #csv-data-panel [class~="bg-moss/10"] {
+  background:#f3ecff;color:var(--accent);
+}
+@media(max-width:1000px){
+ .nx-catalogue #tools{gap:16px}
+ .nx-catalogue #tools .nx-tile {background-position:right 5% top 20px;background-size:23% auto}
+ .nx-catalogue .nx-tile > div {width:100%}
+ .nx-catalogue .nx-tile h2 {margin-bottom:26px;max-width:74%}
+ .nx-catalogue .tool-intro::after {width:32%}
+}
+@media(max-width:760px){
+ .nx-app {padding:10px 0 42px}
+ .nx-app .tool-intro {padding:12px 0 22px}
+ .nx-app .tool-intro > p:last-child {max-width:100%;font-size:1rem}
+ .nx-app .tool-intro::after {width:68px;height:58px;top:15px;right:0}
+ .nx-app .tool-intro .eyebrow {max-width:75%;font-size:.67rem}
+ .nx-app .tool-intro h1 {font-size:clamp(1.92rem,8vw,2.6rem)}
+ .nx-catalogue .tool-intro {padding:26px 0}
+ .nx-catalogue .tool-intro h1 {font-size:clamp(2.25rem,9vw,3rem)}
+ .nx-catalogue .tool-intro::after {display:none}
+ .nx-catalogue #tools {grid-template-columns:minmax(0,1fr)}
+ .nx-catalogue #tools .nx-tile {background-size:min(23%,84px) auto}
+ .nx-app .tool-actions {flex-wrap:wrap}
+}
+@media(max-width:390px){.nx-app .tool-intro::after{width:56px;height:49px}.nx-catalogue #tools .nx-tile{padding:20px}.nx-catalogue .nx-tile h2{font-size:1.48rem}}
+@media(forced-colors:active){.nx-app .tool-intro h1 span {background:none;color:CanvasText}}

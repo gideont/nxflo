@@ -1,4 +1,4 @@
-"""Homepage small-task list and original outsourcing examples: content, links and responsive UI."""
+"""Homepage examples link and original outsourcing examples: content, links and responsive UI."""
 import argparse
 import json
 from pathlib import Path
@@ -6,8 +6,6 @@ from playwright.sync_api import sync_playwright
 ROOT=Path(__file__).resolve().parents[1]
 PAGE='what-can-we-help-you-with.html'
 CATEGORIES=['Reporting & Dashboards','Data Extraction & Integration','Automation & Internal Tools','Data Engineering & Architecture','Industrial & IoT Integration']
-QUESTIONS=['Tired of preparing the same Excel report every week?','Need to transfer data between two systems?',"Your Power BI dashboard isn't updating?",'Need data extracted from an API or database?','Have a repetitive manual process?','Need help connecting industrial equipment?']
-ANSWERS=['We can automate it.',"We'll build the integration.",'Let us investigate and fix it.','We can write the scripts and pipelines.',"Let's see if we can automate it.",'We work with BMS, MQTT, OPC UA and other protocols.']
 
 
 def check(url,executable,screenshots):
@@ -19,7 +17,7 @@ def check(url,executable,screenshots):
         page.on('pageerror',lambda error:errors.append(str(error)))
         for width in (1440,1920,1024,768,430,375,320):
             page.set_viewport_size({'width':width,'height':1000})
-            for route in ('',PAGE,'services.html'):
+            for route in ('',PAGE):
                 response=page.goto(url.rstrip('/')+'/'+route,wait_until='networkidle');assert response.status==200
                 page.evaluate('document.fonts.ready')
                 assert page.evaluate('document.documentElement.scrollWidth<=document.documentElement.clientWidth'),(width,route)
@@ -27,18 +25,7 @@ def check(url,executable,screenshots):
                 assert page.evaluate("[...document.querySelectorAll('body *')].every(e=>!(['auto','scroll'].includes(getComputedStyle(e).overflowY)&&e.clientHeight>0&&e.scrollHeight>e.clientHeight))")
                 assert page.locator('.site-header').count()==1 and page.locator('.site-footer').count()==1
                 if route=='':
-                    assert page.locator('#examples .capability').count()==4
-                    section=page.locator('.small-tasks')
-                    assert section.locator('li').count()==6
-                    assert section.locator('li h3').all_text_contents()==QUESTIONS
-                    assert section.locator('li p').all_text_contents()==ANSWERS
-                    assert section.locator('details,summary,button').count()==0
-                    assert section.locator('a').evaluate_all('els=>els.every(e=>e.getBoundingClientRect().height>=44)')
-                    assert page.locator('#examples').evaluate("e=>e.compareDocumentPosition(document.querySelector('.small-tasks'))&Node.DOCUMENT_POSITION_FOLLOWING")
-                    assert section.get_by_role('link',name='Explore More Examples').get_attribute('href')==PAGE
-                    assert section.get_by_role('link',name='Discuss a Task').get_attribute('href')=='contact.html'
-                    if screenshots and width in (1440,375):
-                        Path(screenshots).mkdir(parents=True,exist_ok=True);section.screenshot(path=f'{screenshots}/small-tasks-{width}.png')
+                    assert page.get_by_role('link',name='Explore more examples').get_attribute('href')==PAGE
                 elif route==PAGE:
                     assert page.locator('h1').inner_text()=='What Can We Help You With?'
                     assert page.locator('.outsourcing-category h2').all_text_contents()==CATEGORIES
@@ -55,11 +42,9 @@ def check(url,executable,screenshots):
                         assert page.locator(link.get_attribute('href')).count()==1
                     if screenshots and width in (1440,375):
                         page.evaluate("window.scrollTo({top:0,behavior:'instant'})");page.screenshot(path=f'{screenshots}/examples-{width}.png')
-                else:
-                    assert page.get_by_role('link',name='Explore practical tasks and outsourcing examples').get_attribute('href')==PAGE
-            print(f'{width}px: six tasks, nine preserved explanations, category links, shared navigation and no overflow passed',flush=True)
+            print(f'{width}px: homepage examples link, nine preserved explanations, category links, shared navigation and no overflow passed',flush=True)
         page.goto(url.rstrip('/')+'/',wait_until='networkidle')
-        page.get_by_role('link',name='Explore More Examples').click();assert page.url.endswith('/'+PAGE)
+        page.get_by_role('link',name='Explore more examples').click();assert page.url.endswith('/'+PAGE)
         page.locator('.outsourcing-jump-links a').last.click()
         assert page.url.endswith('#industrial-iot-integration')
         page.keyboard.press('Tab');page.locator('.outsourcing-category a').first.focus();assert page.evaluate('getComputedStyle(document.activeElement).outlineStyle')!='none'

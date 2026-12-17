@@ -20,7 +20,7 @@ def check(url):
             else:
                 toggle.click()
             expect(page.get_by_text('Free Apps & Utilities')).to_be_visible()
-            expect(page.locator('#tools-menu a')).to_have_text(['PDF Merge', 'CSV Viewer'])
+            expect(page.locator('#tools-menu a')).to_have_text(['Merge PDF', 'CSV Viewer', 'Windows Notepad (Free)'])
             assert page.locator('#tools-menu').bounding_box()['x'] >= 0
             page.keyboard.press('Escape')
             expect(toggle).to_have_attribute('aria-expanded', 'false')
@@ -142,9 +142,9 @@ def check(url):
         touch.locator('#tools-menu a[href="csv-viewer.html"]').tap()
         expect(touch.get_by_role('heading', name='CSV Viewer', exact=True)).to_be_visible()
         touch.get_by_role('button', name='Show apps menu').tap()
-        touch.locator('#tools-menu a[href="pdf-combiner.html"]').tap()
+        touch.locator('#tools-menu a[href="merge-pdf.html"]').tap()
         expect(touch.locator('#combiner')).to_be_visible()
-        print('Touch navigation: Home → CSV Viewer → PDF Merge passed')
+        print('Touch navigation: Home → CSV Viewer → Merge PDF passed')
         assert not errors, errors
         browser.close()
 

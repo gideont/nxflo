@@ -94,6 +94,9 @@ class HotReloadHandler(SimpleHTTPRequestHandler):
 
     def do_GET(self) -> None:
         requested_path = unquote(urlsplit(self.path).path)
+        if requested_path == "/pdf-combiner.html":
+            super().do_GET()
+            return
         if requested_path in ("/bms_integration_hub", "/bms_integration_hub/"):
             self.path = "/bms_integration_hub/index.html"
         elif requested_path.startswith("/bms_integration_hub/"):
@@ -119,6 +122,17 @@ class HotReloadHandler(SimpleHTTPRequestHandler):
             return
 
         super().do_GET()
+
+    def send_head(self):
+        request = urlsplit(self.path)
+        if unquote(request.path) == "/pdf-combiner.html":
+            suffix = f"?{request.query}" if request.query else ""
+            self.send_response(HTTPStatus.MOVED_PERMANENTLY)
+            self.send_header("Location", f"/merge-pdf.html{suffix}")
+            self.send_header("Content-Length", "0")
+            self.end_headers()
+            return None
+        return super().send_head()
 
     def end_headers(self) -> None:
         path = unquote(urlsplit(self.path).path)

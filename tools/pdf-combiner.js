@@ -57,32 +57,33 @@
             const bytes = new Uint8Array(await file.arrayBuffer());
             const isPDF = /\.pdf$/i.test(file.name) && new TextDecoder().decode(bytes.slice(0, 1024)).includes('%PDF-');
             const isJPG = /\.jpe?g$/i.test(file.name) && bytes[0] === 255 && bytes[1] === 216 && bytes[2] === 255;
+            const isPNG = /\.png$/i.test(file.name) && [137, 80, 78, 71, 13, 10, 26, 10].every((byte, index) => bytes[index] === byte);
             let pages;
             if (isPDF) {
                 const pdf = await PDFLib.PDFDocument.load(bytes);
                 pages = pdf.getPageCount();
                 if (!pages || pages > 200) throw new Error('Choose a PDF with 1–200 pages.');
-            } else if (isJPG) {
+            } else if (isJPG || isPNG) {
                 const image = await createImageBitmap(file);
                 const pixels = image.width * image.height;
                 image.close();
                 if (pixels > 40000000) throw new Error('This image is too large. Resize it to under 40 megapixels.');
                 pages = 1;
             } else {
-                throw new Error('Choose a valid JPG, JPEG, or PDF file.');
+                throw new Error('Choose a valid JPG, JPEG, PNG, or PDF file.');
             }
             if (attempt !== entry.attempt || generation !== currentGeneration) return;
             // Recheck after async validation, including other files selected in the meantime.
             if (entries.reduce((sum, item) => sum + (item.file?.size || 0), 0) + file.size > maxTotal) throw new Error('The files exceed 100 MB total. Choose smaller files.');
             entry.file = file;
             entry.pages = pages;
-            entry.kind = isPDF ? 'pdf' : 'jpg';
+            entry.kind = isPDF ? 'pdf' : isPNG ? 'png' : 'jpg';
             entry.card.classList.add('is-ready');
             entry.remove.hidden = false;
             entry.details.textContent = `${file.name} · ${pages} ${pages === 1 ? 'page' : 'pages'} · ${(file.size / 1024 / 1024).toFixed(1)} MB`;
         } catch (error) {
             if (attempt !== entry.attempt || generation !== currentGeneration) return;
-            entry.details.textContent = (error.name === 'EncryptedPDFError' || /encrypted/i.test(error.message)) ? 'Password-protected PDFs are not supported. Choose an unlocked copy.' : (error.message.startsWith('Choose ') || error.message.startsWith('This ') || error.message.startsWith('Please ') || error.message.startsWith('The ') ? error.message : 'This file could not be read. Choose a valid, unlocked PDF or JPG.');
+            entry.details.textContent = (error.name === 'EncryptedPDFError' || /encrypted/i.test(error.message)) ? 'Password-protected PDFs are not supported. Choose an unlocked copy.' : (error.message.startsWith('Choose ') || error.message.startsWith('This ') || error.message.startsWith('Please ') || error.message.startsWith('The ') ? error.message : 'This file could not be read. Choose a valid JPG, PNG, or unlocked PDF.');
             entry.card.classList.add('has-error');
         } finally {
             if (attempt === entry.attempt && generation === currentGeneration) {
@@ -109,15 +110,15 @@
             const title = document.createElement('strong');
             title.textContent = `Page ${index + 1}`;
             const prompt = document.createElement('span');
-            prompt.textContent = 'Drop JPG or PDF here';
+            prompt.textContent = 'Drop JPG, PNG, or PDF here';
             const browse = document.createElement('span');
             browse.className = 'page-browse';
             browse.textContent = 'or choose a file';
             const input = document.createElement('input');
             input.type = 'file';
-            input.accept = '.jpg,.jpeg,.pdf,image/jpeg,application/pdf';
+            input.accept = '.jpg,.jpeg,.png,.pdf,image/jpeg,image/png,application/pdf';
             input.className = 'page-file-input';
-            input.setAttribute('aria-label', `Choose JPG or PDF for page ${index + 1}`);
+            input.setAttribute('aria-label', `Choose JPG, PNG, or PDF for page ${index + 1}`);
             const details = document.createElement('p');
             details.className = 'page-details';
             details.id = `page-details-${index}`;
@@ -190,17 +191,23 @@
                     const pages = await output.copyPages(source, source.getPageIndices());
                     pages.forEach(page => output.addPage(page));
                 } else {
-                    // Browser decoding honours camera orientation before fitting the JPG on A4.
-                    const bitmap = await createImageBitmap(entry.file);
-                    const canvas = document.createElement('canvas');
-                    canvas.width = bitmap.width;
-                    canvas.height = bitmap.height;
-                    canvas.getContext('2d').drawImage(bitmap, 0, 0);
-                    bitmap.close();
-                    const blob = await new Promise(resolve => canvas.toBlob(resolve, 'image/jpeg', 0.95));
-                    canvas.width = canvas.height = 0;
-                    if (!blob) throw new Error('Image conversion failed.');
-                    const image = await output.embedJpg(await blob.arrayBuffer());
+                    let image;
+                    if (entry.kind === 'png') {
+                        // Embed PNG directly to retain lossless quality and transparency.
+                        image = await output.embedPng(await entry.file.arrayBuffer());
+                    } else {
+                        // Browser decoding honours camera orientation before fitting the JPG on A4.
+                        const bitmap = await createImageBitmap(entry.file);
+                        const canvas = document.createElement('canvas');
+                        canvas.width = bitmap.width;
+                        canvas.height = bitmap.height;
+                        canvas.getContext('2d').drawImage(bitmap, 0, 0);
+                        bitmap.close();
+                        const blob = await new Promise(resolve => canvas.toBlob(resolve, 'image/jpeg', 0.95));
+                        canvas.width = canvas.height = 0;
+                        if (!blob) throw new Error('Image conversion failed.');
+                        image = await output.embedJpg(await blob.arrayBuffer());
+                    }
                     const size = image.width > image.height ? [841.89, 595.28] : [595.28, 841.89];
                     const page = output.addPage(size);
                     const scale = Math.min(size[0] / image.width, size[1] / image.height);

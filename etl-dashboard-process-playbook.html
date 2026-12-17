@@ -5,36 +5,48 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <!-- include:site-seo -->
     <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="tools/nx-pages.css">
 </head>
 <body>
     <a class="skip-link" href="#main">Skip to content</a>
     <!-- include:site-header -->
-    <main id="main" class="articles-main" tabindex="-1">
+    <main id="main" class="articles-main nx-page nx-reading nx-playbook" tabindex="-1">
         <article aria-labelledby="article-title">
-            <header class="article-hero">
-                <div class="container article-hero-grid">
-                    <div class="article-intro">
-                        <a class="article-back" href="articles.html">← All articles</a>
-                        <p class="eyebrow">ETL / Dashboard development / Process playbook</p>
-                        <p class="article-meta">Edition <time datetime="2026-11">November 2026</time> <span aria-hidden="true">·</span> Version 1.0 <span aria-hidden="true">·</span> Nexusflow Inc.</p>
-                        <h1 id="article-title">ETL and Dashboard Process Playbook</h1>
-                        <p class="article-subtitle">Build a trusted dashboard. Create a process your team can run.</p>
-                        <div class="article-summary">
-                            <h2>The playbook at a glance</h2>
-                            <p>When one person knows how to refresh the report, fix the pipeline, and explain the numbers, every absence becomes a risk. This playbook turns that knowledge into a repeatable ETL and dashboard delivery process.</p>
-                            <p>Start with the business decision and the output users need. Work backwards to the data sources, agree on KPI definitions and refresh frequency, then build, validate, monitor, and hand over. A worked FP&amp;A dashboard example connects the steps, from cash-runway scenarios to source coverage and reconciliation.</p>
+            <header class="nx-hero">
+                <div class="container nx-split">
+                    <div>
+                        <div class="nx-context">
+                            <p class="nx-kicker">Process playbook</p>
+                            <a class="nx-link nx-back" href="articles.html">← All articles</a>
                         </div>
-                        <a class="btn btn-primary" href="articles/Nexusflow_ETL_Dashboard_Process_Playbook.pdf" download>Download the free playbook <span aria-hidden="true">↓</span></a>
+                        <h1 id="article-title">ETL and Dashboard <span class="nx-ink">Process Playbook</span></h1>
+                        <p class="nx-lead">Build a trusted dashboard. Create a process your team can run.</p>
+                        <p class="nx-byline">Edition <time datetime="2026-11">November 2026</time> <span aria-hidden="true">·</span> Version 1.0 <span aria-hidden="true">·</span> Nexusflow Inc.</p>
+                        <div class="nx-actions">
+                            <a class="btn btn-primary" href="articles/Nexusflow_ETL_Dashboard_Process_Playbook.pdf" download>Download the free playbook <span aria-hidden="true">↓</span></a>
+                            <a class="nx-link" href="#article-charts-title">Preview charts <span aria-hidden="true">↓</span></a>
+                        </div>
                         <p class="article-file-note">Free PDF · 28 pages · 1.1 MB · No sign-up</p>
                     </div>
-                    <figure class="article-cover">
+                    <figure class="nx-book">
                         <img src="images/articles/etl-dashboard-playbook-cover.webp" width="1530" height="1980" alt="Cover of the ETL and Dashboard Process Playbook by Nexusflow Inc., version 1.0, November 2026." fetchpriority="high">
-                        <figcaption>From business requirements to monitored pipelines, usable dashboards, and a documented handover.</figcaption>
+                        <figcaption class="sr-only">From business requirements to monitored pipelines, usable dashboards, and a documented handover.</figcaption>
                     </figure>
                 </div>
             </header>
+            <section class="container nx-summary nx-space" aria-labelledby="summary-title">
+                <div>
+                    <img src="images/homepage/etl-pipelines.svg" alt="" width="84" height="73" loading="lazy">
+                    <h2 id="summary-title">The playbook at a glance</h2>
+                </div>
+                <div>
+                    <p>When one person knows how to refresh the report, fix the pipeline, and explain the numbers, every absence becomes a risk. This playbook turns that knowledge into a repeatable ETL and dashboard delivery process.</p>
+                    <p>Start with the business decision and the output users need. Work backwards to the data sources, agree on KPI definitions and refresh frequency, then build, validate, monitor, and hand over. A worked FP&amp;A dashboard example connects the steps, from cash-runway scenarios to source coverage and reconciliation.</p>
+                </div>
+            </section>
+            <div class="nx-tint">
             <section class="article-extracts container" aria-labelledby="article-charts-title">
-                <p class="eyebrow">Inside the playbook</p>
+                <p class="nx-kicker">Inside the playbook</p>
                 <h2 id="article-charts-title">Better decisions start before the build.</h2>
                 <p class="article-section-intro">These two charts show why requirements matter: what users need to decide, and how fresh the data must be. Select either chart to view it at a larger size.</p>
                 <div class="article-chart-grid">
@@ -52,9 +64,10 @@
                     </figure>
                 </div>
             </section>
+            </div>
             <section class="article-guide container" aria-labelledby="article-guide-title">
                 <div>
-                    <p class="eyebrow">A repeatable ETL process</p>
+                    <p class="nx-kicker">A repeatable ETL process</p>
                     <h2 id="article-guide-title">From the first question to a confident handover.</h2>
                     <p>Learn how to map each dashboard output to a source, resolve missing inputs before development, and define transformation rules that can be tested against a known answer.</p>
                     <p>The guide covers data quality gates, AI-assisted transformation with human review, user acceptance testing, pipeline monitoring, incident runbooks, change control, and ownership after go-live.</p>
@@ -62,6 +75,7 @@
                     <p>Planning a project? Explore our <a href="etl-data-pipelines.html">ETL pipeline development</a> and <a href="power-bi-consulting.html">Power BI dashboard services</a>.</p>
                 </div>
                 <div class="article-download">
+                    <img src="images/nx-pages/dashboard.svg" alt="" width="78" height="68" loading="lazy">
                     <h3>Get the complete playbook</h3>
                     <p>Download all 28 pages, including the worked FP&amp;A example, process diagrams, charts, and templates your team can reuse.</p>
                     <a class="btn btn-primary" href="articles/Nexusflow_ETL_Dashboard_Process_Playbook.pdf" download>Download PDF <span aria-hidden="true">↓</span></a>

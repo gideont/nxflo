@@ -5,25 +5,48 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <!-- include:site-seo -->
     <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="tools/nx-apps.css">
 </head>
 <body>
     <a class="skip-link" href="#tools">Skip to free tools</a>
     <!-- include:site-header -->
-    <main id="main" class="utility-main">
+    <main id="main" class="utility-main nx-app nx-catalogue">
         <div class="container tool-container">
-            <div class="tool-intro"><p class="eyebrow">Useful every day</p><h1>Free tools by Nexusflow.</h1><p>Simple tools for the little jobs. Bookmark a favourite and come back whenever you need it.</p></div>
+            <div class="tool-intro"><p class="eyebrow">Nexusflow utilities</p><h1>Free <span>apps.</span></h1><p>Open a spreadsheet, merge documents or download our Windows text editor.</p></div>
             <section id="tools" aria-label="Available tools">
-                <article class="tool-panel tool-list-card">
-                    <div><p class="eyebrow">Documents</p><h2>PDF Merge</h2><p>Turn images and PDF files into one PDF, in the order you choose. Works in your browser, with no sign-up or document uploads.</p></div>
-                    <a class="btn btn-primary" href="pdf-combiner.html">Open PDF Merge <span aria-hidden="true">→</span></a>
+                <article class="tool-panel tool-list-card nx-tile nx-merge">
+                    <div><p class="eyebrow">Documents</p><h2>Merge PDF</h2><p>Combine PDFs and JPG or PNG images in the order you choose. Your files stay on your device.</p></div>
+                    <a class="btn btn-primary" href="merge-pdf.html">Open Merge PDF <span aria-hidden="true">→</span></a>
                 </article>
-                <article class="tool-panel tool-list-card" style="margin-top: 1.25rem">
-                    <div><p class="eyebrow">Data</p><h2>CSV Viewer</h2><p>Explore CSV and Excel files, sort columns, and adjust your view. Your data stays in your browser.</p></div>
-                    <a class="btn btn-primary" href="csv-viewer.html">Open CSV viewer <span aria-hidden="true">→</span></a>
+                <article class="tool-panel tool-list-card nx-tile nx-sheet">
+                    <div><p class="eyebrow">Data</p><h2>CSV Viewer</h2><p>Open CSV and Excel files, sort columns and explore wide tables in your browser.</p></div>
+                    <a class="btn btn-primary" href="csv-viewer.html">Open CSV Viewer <span aria-hidden="true">→</span></a>
+                </article>
+                <article id="nexusflow-notepad" class="tool-panel tool-list-card" aria-labelledby="notepad-title">
+                    <div>
+                        <p class="eyebrow">Windows text editor</p>
+                        <h2 id="notepad-title">Nexusflow Notepad</h2>
+                        <p>We love lightweight text editors that launch in a flash and open text files quickly. Nexusflow Notepad is one of our first Windows applications built with AI assistance, and we’re sharing it for free, with source code included.</p>
+                        <div class="tool-actions">
+                            <a class="btn btn-primary" href="https://github.com/gideont/win11_simple_notepad/releases/tag/v1.0.6">Download for Windows <span aria-hidden="true">→</span></a>
+                            <a class="btn btn-secondary" href="https://github.com/gideont/win11_simple_notepad">View source code</a>
+                        </div>
+                    </div>
+                    <a class="tool-list-thumbnail" id="notepad-screenshot-link" href="images/notepad-screenshot.png" aria-haspopup="dialog" aria-label="Enlarge the Nexusflow Notepad screenshot">
+                        <img src="images/notepad-screenshot.png" width="1536" height="1024" alt="Nexusflow Notepad on Windows, showing a dark editor with document tabs and line numbers" loading="lazy">
+                    </a>
                 </article>
             </section>
         </div>
     </main>
+    <dialog class="screenshot-dialog" id="notepad-screenshot-dialog" aria-label="Nexusflow Notepad screenshot">
+        <form class="screenshot-controls" method="dialog">
+            <button class="btn btn-secondary" autofocus>Close</button>
+        </form>
+        <div class="screenshot-view" role="region" aria-label="Screenshot view">
+            <img src="images/notepad-screenshot.png" width="1536" height="1024" alt="Nexusflow Notepad on Windows, showing a dark editor with document tabs and line numbers" loading="lazy">
+        </div>
+    </dialog>
     <!-- include:site-footer -->
     <script src="script.js"></script>
 </body>

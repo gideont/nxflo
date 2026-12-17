@@ -51,11 +51,18 @@ def check(url, executable, screenshots):
                     page.screenshot(path=f"{screenshots}/{name.removesuffix('.html')}-{width}.png", full_page=True)
             print(f"{width}px: six service pages usable; no overflow; keyboard disclosures and contact actions passed")
         page.goto(f"{url.rstrip('/')}/services.html", wait_until="networkidle")
-        for name in pages:
-            assert page.locator(f'main a[href="{name}"]').count() == 1
-        page.locator('main a[href="bms-data-integration.html"]').click()
-        page.wait_for_url("**/bms-data-integration.html")
-        assert "building management" in page.locator("main").inner_text().lower()
+        cards = page.locator(".nx-catalog > .nx-service")
+        assert cards.count() == 6
+        assert cards.evaluate_all("""cards => cards.every(card =>
+            card.matches("article") && !card.querySelector("a, button, [tabindex]"))""")
+        page.set_viewport_size({"width": 1440, "height": 1000})
+        first_card = cards.first
+        background = first_card.evaluate("card => getComputedStyle(card).backgroundColor")
+        first_card.hover()
+        page.wait_for_function("""background =>
+            getComputedStyle(document.querySelector(".nx-service")).backgroundColor !== background""", arg=background)
+        first_card.click()
+        assert page.url.endswith("/services.html")
         fallback = browser.new_context(java_script_enabled=False, ignore_https_errors=True)
         native = fallback.new_page()
         native.goto(f"{url.rstrip('/')}/entra-id-integration.html", wait_until="networkidle")
@@ -64,7 +71,7 @@ def check(url, executable, screenshots):
         assert native.locator(".service-faq details p").first.is_visible()
         assert not errors, errors
         browser.close()
-        print("Service links, section navigation, and no-JavaScript fallback passed")
+        print("Service cards, hover styling, and no-JavaScript fallback passed")
 
 
 if __name__ == "__main__":

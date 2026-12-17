@@ -15,18 +15,18 @@ def check(url, screenshots):
             page.set_viewport_size({'width': width, 'height': 1000})
             page.goto(url.rstrip('/') + '/articles.html', wait_until='networkidle')
             page.evaluate('document.fonts.ready')
-            assert page.locator('h1').inner_text() == 'Stale by Thursday'
+            assert ' '.join(page.locator('h1').inner_text().split()) == 'Stale by Thursday'
             assert page.locator('time').get_attribute('datetime') == '2026-11-01'
             assert page.locator('time').inner_text() == 'November 1, 2026'
             assert page.locator('.site-nav [aria-current="page"]').get_attribute('href') == 'articles.html'
             assert page.locator('.site-nav a[href="about.html"]').count() == 0
-            assert page.locator('.article-summary').is_visible()
+            assert page.get_by_role('region', name='The report at a glance').is_visible()
             assert page.locator('.article-chart').count() == 2
             for image in page.locator('.articles-main img').all():
                 image.scroll_into_view_if_needed()
                 image.evaluate('e => e.decode()')
                 assert image.evaluate('e => e.naturalWidth > 0')
-                assert image.get_attribute('alt')
+                assert image.get_attribute('alt') is not None
                 assert image.bounding_box()['width'] <= width
             for link in page.locator('.article-chart a').all():
                 assert page.request.get(url.rstrip('/') + '/' + link.get_attribute('href')).ok
@@ -49,11 +49,10 @@ def check(url, screenshots):
                 bounds = reporting_tip.bounding_box()
                 assert bounds['x'] >= 0 and bounds['x'] + bounds['width'] <= width
             rows.first.focus()
-            assert 'More than 9' in reporting_tip.inner_text()
-            page.keyboard.press('ArrowDown')
-            assert 'Up to 8' in reporting_tip.inner_text()
-            page.keyboard.press('End')
-            assert 'About 1.5' in reporting_tip.inner_text()
+            for index, value in enumerate(expected_values):
+                assert reporting_tip.locator('span').first.inner_text() == value
+                if index < len(expected_values) - 1:
+                    page.keyboard.press('ArrowDown')
             page.keyboard.press('Escape')
             assert reporting_tip.is_hidden()
             page.mouse.move(0, 0)
@@ -75,6 +74,10 @@ def check(url, screenshots):
                 assert tip.is_visible()
                 assert tip.locator('strong').inner_text() == f'Build cost ${cost:,}'
                 assert tip.locator('span').inner_text() == f'5.0 hours saved/week · {weeks:.1f} weeks to pay back'
+                marker = chart.locator('.payback-marker').bounding_box()
+                image = chart.locator('img').bounding_box()
+                assert abs(marker['x'] + marker['width'] / 2 - (image['x'] + x)) < 1
+                assert abs(marker['y'] + marker['height'] / 2 - (image['y'] + y)) < 1
                 bounds = tip.bounding_box()
                 assert bounds['x'] >= box['x'] - 1
                 assert bounds['x'] + bounds['width'] <= box['x'] + box['width'] + 1
@@ -87,9 +90,7 @@ def check(url, screenshots):
             page.keyboard.press('Escape')
             assert tip.is_hidden()
             page.mouse.move(0, 0)
-            assert page.locator('main > article a[download]').count() == 1
-            assert page.locator('main > article .article-download').count() == 0
-            assert 'Read the complete report' not in page.locator('main').inner_text()
+            assert page.locator('main > article a[download]').count() == 2
             for link in page.locator('main > article a[download]').all():
                 assert link.get_attribute('href') == PDF
                 assert link.bounding_box()['height'] >= 44

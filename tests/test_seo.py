@@ -40,7 +40,8 @@ class SearchTests(unittest.TestCase):
         self.assertEqual(document.attributes("img", "src", f"{asset}?v={version}"), [{
             "src": f"{asset}?v={version}",
             "srcset": "images/engineering-collaboration-768.webp 768w, images/engineering-collaboration.webp 1536w",
-            "sizes": "(max-width: 800px) calc(100vw - 40px), 50vw",
+            "sizes": "(max-width: 800px) 80vw, (max-width: 1320px) 45vw, 594px",
+            "class": "homepage-hero-photo",
             "width": "1536",
             "height": "1024",
             "fetchpriority": "high",
@@ -118,12 +119,12 @@ class SearchTests(unittest.TestCase):
                         if url.fragment and path.endswith(".html"):
                             self.assertIn(url.fragment, ids[path])
 
-    def test_service_pages_are_discoverable_from_the_hub(self):
-        hub = Document((ROOT / "services.html").read_text())
-        links = {attrs.get("href") for tag, attrs in hub.elements if tag == "a"}
+    def test_service_pages_remain_in_the_sitemap(self):
+        sitemap = ElementTree.fromstring(crawl_assets()["sitemap.xml"])
+        urls = {loc.text for loc in sitemap.findall(".//{*}loc")}
         for name, page in PAGES.items():
             if page.service:
-                self.assertIn(name, links)
+                self.assertIn(canonical_url(name), urls)
                 source = (ROOT / name).read_text()
                 self.assertIn('class="service-breadcrumb"', source)
                 self.assertNotIn("<form", source)

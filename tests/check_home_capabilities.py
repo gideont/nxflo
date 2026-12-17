@@ -1,68 +1,125 @@
-"""Verify the editorial homepage showcase, visible service content, and responsive layout."""
+"""Verify the homepage design, navigation, and responsive layout in Chromium."""
 import argparse
 from pathlib import Path
-from playwright.sync_api import sync_playwright
+from urllib.parse import urlsplit
 
-TITLES = ['Data Engineering & Architecture','Systems & Industrial Integration','Analytics & Intelligence','Automation & Applications']
-LINKS = ['etl-data-pipelines.html','databricks-consulting.html','bms-data-integration.html','entra-id-integration.html','power-bi-consulting.html']
-# Coverage from the nine original descriptions: transfers, scale, architecture,
-# systems, industrial data, dashboards, AI, recurring reporting, workflow tools.
-TERMS = ['ETL — Extract, Transform, Load','scheduled transfers','periodic backups','pandas','legacy data jobs',
-         'Apache Spark','Databricks','multiple machines','data lakes','lakehouse','ETL or ELT','storage',
-         'business applications, APIs, files, and scripts','validating','manual handoffs','industrial and IoT',
-         'Modbus, OPC UA, MQTT, and SNMP','Kafka','monitoring','data quality','refresh pipelines','Power BI',
-         'analytics and AI','trends','anomaly detection','near-real-time','earlier action',
-         'CSV exports','spreadsheet cleanup','automated data collection','report refreshes','recurring reporting',
-         'copy information by hand','automations, internal tools, and workflow integrations']
+from playwright.sync_api import expect, sync_playwright
+
+
+WIDTHS = (1440, 1024, 768, 430, 375, 320)
+SERVICE_LINKS = {
+    "bms-data-integration.html", "entra-id-integration.html", "etl-data-pipelines.html",
+    "databricks-consulting.html", "power-bi-consulting.html", "services.html",
+    "what-can-we-help-you-with.html",
+}
 
 
 def check(url, executable, screenshots):
-    with sync_playwright() as p:
-        browser=p.chromium.launch(executable_path=executable,headless=True,ignore_default_args=['--hide-scrollbars'])
-        page=browser.new_page();errors=[]
-        page.on('pageerror',lambda error:errors.append(str(error)))
-        for width in (1440,1920,1024,768,430,375,320):
-            page.set_viewport_size({'width':width,'height':1000})
-            page.goto(url.rstrip('/')+'/',wait_until='networkidle');page.evaluate('document.fonts.ready')
-            section=page.locator('#examples')
-            assert section.locator('article').count()==4
-            assert section.locator('h3').evaluate_all("els=>els.map(e=>e.innerText.replace(/\\s+/g,' ').trim())")==TITLES
-            assert section.locator('details,summary,button').count()==0
-            copy=section.inner_text()
-            assert all(term in copy for term in TERMS),[term for term in TERMS if term not in copy]
-            assert section.locator('a').evaluate_all("els=>els.map(e=>e.getAttribute('href'))")==LINKS
-            assert page.evaluate('document.documentElement.scrollWidth<=document.documentElement.clientWidth'),width
-            assert page.locator('.site-header').evaluate('e=>getComputedStyle(e).position')=='static'
-            for article in section.locator('article').all():
-                assert article.is_visible()
-                assert article.locator('.capability-description').is_visible()
-                assert article.evaluate("e=>e.scrollWidth<=e.clientWidth"),width
-                assert article.evaluate("e=>getComputedStyle(e).borderRadius")=='0px'
-            for image in section.locator('img').all():
-                image.scroll_into_view_if_needed();image.evaluate("e=>e.loading='eager'")
-                image.evaluate('e=>e.decode()')
-                assert image.evaluate('e=>e.naturalWidth>0')
-                assert image.get_attribute('alt')
-            assert page.locator('.site-nav > a').count()==4
-            assert section.locator('a').evaluate_all('els=>els.every(e=>e.getBoundingClientRect().height>=44)')
-            if screenshots and width in (1440,375):
-                Path(screenshots).mkdir(parents=True,exist_ok=True)
-                page.evaluate("window.scrollTo({top:document.getElementById('examples').offsetTop,behavior:'instant'})")
-                page.screenshot(path=f'{screenshots}/capabilities-{width}.png')
-                section.screenshot(path=f'{screenshots}/capabilities-full-{width}.png')
-            print(f'{width}px: four visible capabilities, original topic coverage, service links, images and no overflow passed',flush=True)
-        page.set_viewport_size({'width':1440,'height':1000})
-        page.goto(url.rstrip('/')+'/',wait_until='networkidle')
-        for href in LINKS:
-            link=page.locator(f'#examples a[href="{href}"]');link.focus()
-            assert link.evaluate('e=>getComputedStyle(e).outlineStyle')!='none'
-            assert page.request.get(url.rstrip('/')+'/'+href).status==200
-        context=browser.new_context(java_script_enabled=False,viewport={'width':375,'height':900})
-        fallback=context.new_page();fallback.goto(url.rstrip('/')+'/',wait_until='networkidle')
-        assert all(term in fallback.locator('#examples').inner_text() for term in TERMS)
-        assert fallback.locator('#examples article').count()==4
-        assert not errors,errors
-        browser.close();print('Keyboard links and complete content without JavaScript passed',flush=True)
+    url = url.rstrip("/") + "/"
+    with sync_playwright() as playwright:
+        browser = playwright.chromium.launch(
+            executable_path=executable, ignore_default_args=["--hide-scrollbars"],
+        )
+        for width in WIDTHS:
+            mobile = width <= 430
+            page = browser.new_page(
+                viewport={"width": width, "height": 812 if mobile else 900},
+                has_touch=mobile, is_mobile=mobile,
+            )
+            errors = []
+            page.on("pageerror", lambda error: errors.append(str(error)))
+            assert page.goto(url).ok
+            page.evaluate("document.fonts.ready")
+            expect(page.get_by_role("heading", level=1)).to_have_text("Custom AI apps built on your data.")
+            expect(page.locator(".site-nav [aria-current=page]")).to_have_text("Home")
+            assert page.evaluate("document.documentElement.scrollWidth <= document.documentElement.clientWidth")
+            assert page.locator("main a").evaluate_all("links => links.every(a => a.getBoundingClientRect().height >= 44)")
+            assert page.locator("main img").evaluate_all("""async images => {
+                await Promise.all(images.map(async image => {
+                    image.loading = "eager";
+                    await image.decode();
+                }));
+                return images.every(image => image.naturalWidth && image.width &&
+                    image.hasAttribute("width") && image.hasAttribute("height"));
+            }"""), width
+            artwork = page.locator('main img[src^="images/homepage/"]')
+            assert len(set(artwork.evaluate_all('images => images.map(image => image.getAttribute("src"))'))) == 15
 
-if __name__=='__main__':
-    parser=argparse.ArgumentParser();parser.add_argument('--url',default='http://127.0.0.1:8013');parser.add_argument('--browser-executable',required=True);parser.add_argument('--screenshots');args=parser.parse_args();check(args.url,args.browser_executable,args.screenshots)
+            panel = page.get_by_role("table", name="Overnight electricity use")
+            expect(panel.locator("tbody th")).to_have_text(["West", "North", "East"])
+            expect(panel.locator("tbody tr").first).to_contain_text("+32%")
+            assert panel.locator(".homepage-meter-bar").first.is_visible() == (width > 800)
+            assert page.locator(".homepage-sunset").evaluate("""image =>
+                Math.abs(image.clientWidth / image.clientHeight - 820 / 438) < .03
+            """)
+            assert page.locator(".homepage-hero h1 > span").evaluate("""element => {
+                const range = document.createRange();
+                range.selectNodeContents(element);
+                return range.getClientRects().length === 1;
+            }"""), width
+
+            if screenshots:
+                Path(screenshots).mkdir(parents=True, exist_ok=True)
+                page.screenshot(path=str(Path(screenshots) / f"homepage-{width}.png"), full_page=True)
+
+            toggle = page.get_by_role("button", name="Show apps menu")
+            toggle.click()
+            menu = page.locator("#tools-menu")
+            expect(menu).to_be_visible()
+            assert menu.bounding_box()["x"] >= 0
+            expect(menu.get_by_role("link")).to_have_text(["Merge PDF", "CSV Viewer", "Windows Notepad (Free)"])
+            page.keyboard.press("Escape")
+            expect(menu).to_be_hidden()
+
+            page.locator('main a[href="#featured-apps"]').click()
+            expect(page).to_have_url(url + "#featured-apps")
+            page.goto(url + "?review=direct#featured-apps")
+            page.wait_for_function("""() => {
+                const {top} = document.querySelector('#featured-apps-title').getBoundingClientRect();
+                return top >= 0 && top < 175;
+            }""")
+            assert not errors, errors
+            print(f"{width}px: layout, images, meter table, touch targets, Apps menu and direct anchor passed")
+            page.close()
+
+        page = browser.new_page()
+        page.goto(url)
+        service_links = set(page.locator("#examples a").evaluate_all("links => links.map(a => a.getAttribute('href'))"))
+        assert service_links == SERVICE_LINKS
+        destinations = set(page.locator("main a, .site-nav a").evaluate_all("links => links.map(a => a.href)"))
+        for destination in destinations:
+            assert urlsplit(destination).netloc == urlsplit(url).netloc
+            response = page.request.get(destination)
+            assert response.ok, destination
+
+        for name, path in (("Open CSV Viewer", "csv-viewer.html"), ("Open Merge PDF", "merge-pdf.html"),
+                           ("Request an app", "contact.html"), ("View all apps", "tools.html")):
+            page.goto(url + "#featured-apps")
+            page.get_by_role("link", name=name, exact=True).click()
+            expect(page).to_have_url(url + path)
+
+        page.goto(url)
+        page.get_by_role("button", name="Show apps menu").focus()
+        page.keyboard.press("ArrowDown")
+        expect(page.locator("#tools-menu a").first).to_be_focused()
+        page.get_by_role("link", name="Windows Notepad (Free)").click()
+        expect(page.locator("#nexusflow-notepad a", has_text="Download for Windows")).to_be_visible()
+        page.locator("#notepad-screenshot-link").click()
+        expect(page.get_by_role("dialog")).to_be_visible()
+        page.keyboard.press("Escape")
+        expect(page.locator("#notepad-screenshot-link")).to_be_focused()
+
+        fallback = browser.new_page(java_script_enabled=False, viewport={"width": 375, "height": 812})
+        fallback.goto(url + "#featured-apps")
+        expect(fallback.get_by_role("link", name="Open CSV Viewer")).to_be_visible()
+        print("Homepage routes, app launch links, keyboard navigation and content without JavaScript passed")
+        browser.close()
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--url", default="http://127.0.0.1:8013")
+    parser.add_argument("--browser-executable")
+    parser.add_argument("--screenshots")
+    args = parser.parse_args()
+    check(args.url, args.browser_executable, args.screenshots)

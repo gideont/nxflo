@@ -6,7 +6,7 @@ from playwright.sync_api import sync_playwright
 
 
 def check(url):
-    paths=['/','/about.html','/services.html','/contact.html','/csv-viewer.html','/pdf-combiner.html','/tools.html','/databricks-consulting.html','/etl-data-pipelines.html','/what-can-we-help-you-with.html']
+    paths=['/','/about.html','/services.html','/contact.html','/csv-viewer.html','/merge-pdf.html','/tools.html','/databricks-consulting.html','/etl-data-pipelines.html','/what-can-we-help-you-with.html']
     series=[dict(path=path,daily=[dict(day=(date(2026,10,1)+timedelta(days=i)).isoformat(),page_views=(i*(j+3)+j*7)%17) for i in range(28)]) for j,path in enumerate(paths)]
     for item in series: item['total_views']=sum(r['page_views'] for r in item['daily'])
     series.sort(key=lambda s:(-s['total_views'],s['path']))

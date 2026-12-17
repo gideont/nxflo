@@ -24,8 +24,8 @@ class Page:
 PAGES = {
     "admin.html": Page("Admin | Nexusflow", "Private Nexusflow administration.", None, indexable=False),
     "index.html": Page(
-        "Data Integration & Engineering in Vancouver | Nexusflow",
-        "Vancouver-based Nexusflow connects business systems, databases and devices, turning data into reliable pipelines, useful reporting and automated workflows.",
+        "Nexusflow Inc. | Enterprise Data Engineering & Real-Time Analytics",
+        "Nexusflow Inc. delivers Enterprise Spark data engineering, real-time data pipelines, systems integration, and analytics solutions for global businesses",
         "index.html", "images/engineering-collaboration.webp",
     ),
     "about.html": Page(
@@ -92,13 +92,13 @@ PAGES = {
         "services.html", "images/engineering-workbench.webp", service="Power BI consulting and reporting",
     ),
     "tools.html": Page(
-        "Free Online Tools | Nexusflow",
-        "Free apps and utilities by Nexusflow. Combine PDFs and view CSV or Excel files directly in your browser, without sign-up or file uploads.",
+        "Free Apps & Tools | Nexusflow",
+        "Free apps and utilities by Nexusflow. Merge PDFs, view CSV and Excel files in your browser, and discover Nexusflow Notepad, our lightweight Windows text editor.",
         None,
     ),
-    "pdf-combiner.html": Page(
-        "PDF Merge — Combine JPG & PDF Files Online for Free | Nexusflow",
-        "Combine JPG images and PDF files into one downloadable PDF. Choose numbered upload boxes, arrange your files and name your PDF. Files stay in your browser.",
+    "merge-pdf.html": Page(
+        "Merge PDF — Combine JPG, PNG & PDF Files Online for Free | Nexusflow",
+        "Combine JPG/PNG images and PDF files into one downloadable PDF. Choose numbered upload boxes, arrange your files and name your PDF. Files stay in your browser.",
         None,
     ),
     "csv-viewer.html": Page(

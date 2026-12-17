@@ -68,7 +68,7 @@
     } finally { $('admin-session-retry').disabled=false; }
   }
   const palette = ['#a6533a','#487858','#3d6d9e','#865ca5','#ac7c20','#a74f79','#367d83','#716346','#535da1','#9b5737','#537b2e','#9e4058','#5c6b77','#846f99','#8f722c','#326d63','#85604e','#5f778f','#963c72','#697245'];
-  const pageName = path => ({'/':'Home','/csv-viewer.html':'CSV viewer','/pdf-combiner.html':'PDF merge'})[path] || path.slice(1).replace(/\.html$/, '').replaceAll('-', ' ').replace(/^./, c => c.toUpperCase());
+  const pageName = path => ({'/':'Home','/csv-viewer.html':'CSV Viewer','/merge-pdf.html':'Merge PDF','/pdf-combiner.html':'Merge PDF (legacy URL)'})[path] || path.slice(1).replace(/\.html$/, '').replaceAll('-', ' ').replace(/^./, c => c.toUpperCase());
   const escapeText = text => String(text).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
   function attachChartHover(target, width, height, chartSeries, describe) {
     const svg = target.querySelector('svg');

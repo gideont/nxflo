@@ -32,11 +32,12 @@ def render_page(source: str, page_name: str, root: Path) -> str:
         result = result.replace(SEO_INCLUDE, render_metadata(page_name))
     # Version shared code and page photography so browsers fetch fresh
     # content after redeployment instead of reusing stale cached assets.
-    for asset in ("styles.css", "script.js", "tools/admin.js", "tools/article-payback.js", "tools/article-reporting-time.js", "tools/pdf-combiner.js", "tools/csv-viewer.js", "tools/csv-viewer.css", "images/about-collaboration.png",
+    for asset in ("styles.css", "script.js", "tools/admin.js", "tools/article-payback.js", "tools/article-reporting-time.js", "tools/pdf-combiner.js", "tools/nx-apps.css", "tools/csv-viewer.js", "tools/csv-viewer.css", "images/about-collaboration.png",
                   "images/services-data-workflow.png", "images/beaver-architect.webp",
                   "images/holographic-analytics-office.png",
                   "images/engineering-collaboration.webp", "images/engineering-workbench.webp",
-                  "images/about-team-collaboration.webp", "images/contact-client-consultation.webp"):
+                  "images/about-team-collaboration.webp", "images/contact-client-consultation.webp",
+                  "images/notepad-screenshot.png"):
         if f'"{asset}"' not in result:
             continue
         version = sha256((root / asset).read_bytes()).hexdigest()[:12]

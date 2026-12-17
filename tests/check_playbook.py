@@ -18,17 +18,17 @@ def check(base):
         for width in (1440, 375, 320, 430):
             page.set_viewport_size({'width': width, 'height': 1000})
             page.goto(base + '/articles.html', wait_until='networkidle')
-            assert 'Featured article' in page.locator('.article-hero .eyebrow').text_content()
-            assert page.locator('h1').inner_text() == 'Stale by Thursday'
+            assert page.locator('main header .nx-kicker').text_content() == 'Featured report'
+            assert ' '.join(page.locator('h1').inner_text().split()) == 'Stale by Thursday'
             page.locator('.article-library-card h3 a').click()
             assert page.url.endswith('/' + PAGE)
-            assert page.locator('h1').inner_text() == 'ETL and Dashboard Process Playbook'
+            assert ' '.join(page.locator('h1').inner_text().split()) == 'ETL and Dashboard Process Playbook'
             assert page.locator('.site-nav [aria-current="page"]').get_attribute('href') == 'articles.html'
             for image in page.locator('main img').all():
                 image.scroll_into_view_if_needed()
                 image.evaluate('e => e.decode()')
                 assert image.evaluate('e => e.naturalWidth > 0')
-                assert image.get_attribute('alt')
+                assert image.get_attribute('alt') is not None
             assert page.locator('.article-chart').count() == 2
             for link in page.locator('.article-chart a').all():
                 assert page.request.get(base + '/' + link.get_attribute('href')).ok

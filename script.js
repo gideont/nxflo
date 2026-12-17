@@ -52,6 +52,20 @@ document.addEventListener("DOMContentLoaded", () => {
     // The shared renderer marks the current navigation section, including
     // service detail pages. Keep that single source of truth with or without JS.
 
+    const screenshotLink = document.querySelector("#notepad-screenshot-link");
+    const screenshotDialog = document.querySelector("#notepad-screenshot-dialog");
+    if (screenshotDialog?.showModal && screenshotLink) {
+        screenshotLink.addEventListener("click", (event) => {
+            if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+            event.preventDefault();
+            screenshotDialog.showModal();
+        });
+        screenshotDialog.addEventListener("click", (event) => {
+            if (event.target === screenshotDialog) screenshotDialog.close();
+        });
+        screenshotDialog.addEventListener("close", () => screenshotLink.focus({ preventScroll: true }));
+    }
+
 });
 
 // Count public page loads only; never send query strings, file contents, or form data.
